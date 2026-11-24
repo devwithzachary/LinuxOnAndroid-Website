@@ -4,59 +4,91 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Light / Dark Theme Toggle
+  const themeToggle = document.getElementById('theme-toggle');
+
+  function getResolvedTheme() {
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'light' || explicit === 'dark') {
+      return explicit;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      return 'light';
+    }
+    return 'dark';
+  }
+
+  function syncThemeButton() {
+    if (!themeToggle) return;
+    const isLight = getResolvedTheme() === 'light';
+    themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+
+  syncThemeButton();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = getResolvedTheme() === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      try {
+        localStorage.setItem('loa-theme', nextTheme);
+      } catch (e) {}
+      syncThemeButton();
+    });
+  }
+
   // Mobile Navigation Menu Toggle
   const mobileToggle = document.getElementById('mobile-toggle');
   const navLinks = document.getElementById('nav-links');
 
   if (mobileToggle && navLinks) {
     mobileToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('show');
+      const open = navLinks.classList.toggle('show');
+      mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
-  
-  // Close mobile nav when clicking outside
   document.addEventListener('click', (e) => {
     if (navLinks && navLinks.classList.contains('show')) {
-      if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
+      if (!navLinks.contains(e.target) && mobileToggle && !mobileToggle.contains(e.target)) {
         navLinks.classList.remove('show');
+        mobileToggle.setAttribute('aria-expanded', 'false');
       }
     }
-  }); // click-outside
+  });
 
-// Interactive Software Stack Tabs
+  // Interactive Software Stack Tabs
   const tabBtns = document.querySelectorAll('.tab-btn');
   const stackPanels = document.querySelectorAll('.stack-panel');
 
-  tabBtns.forEach(btn => {
+  tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetStack = btn.getAttribute('data-stack');
 
-      // Update active button state
-      tabBtns.forEach(b => b.classList.remove('active'));
+      tabBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
 
-      // Update active panel state
-      stackPanels.forEach(panel => {
-        if (panel.id === `stack-${targetStack}`) {
-          panel.classList.add('active');
-        } else {
-          panel.classList.remove('active');
-        }
+      stackPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `stack-${targetStack}`);
       });
     });
   });
 
   // Smooth scroll offset handling for sticky header
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      
+      if (!targetId || targetId === '#') return;
+
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        const headerOffset = window.innerWidth <= 1024 ? 68 : 80;
+        const headerOffset = 80;
         const elementPosition = targetElement.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -65,100 +97,131 @@ document.addEventListener('DOMContentLoaded', () => {
           behavior: 'smooth'
         });
 
-        // Close mobile nav if open
         if (navLinks && navLinks.classList.contains('show')) {
           navLinks.classList.remove('show');
+          if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
         }
       }
     });
   });
 
   // ==========================================================================
-  // Interactive Screenshots Showcase Logic
+  // Interactive Screenshots Showcase (8 Real App Screenshots)
   // ==========================================================================
+  const checkIconSvg =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
   const showcaseScreens = [
     {
       id: 'dashboard',
       badge: 'CONTAINER MANAGEMENT',
       title: 'Multi-Container Dashboard',
-      image: 'assets/1_dashboard.png',
+      image: 'assets/phoneScreenshots/1_dashboard.png',
       alt: 'Linux on Android Multi-Container Dashboard',
-      desc: 'Manage multiple isolated Linux environments on a single Android device. Start, stop, monitor, or launch interactive sessions for each container independently with clear status indicators and quick action shortcuts.',
+      desc: 'Manage multiple isolated Linux environments on a single Android device. Start, monitor, or launch terminal and desktop sessions per container with live RAM, disk, and process counts.',
       highlights: [
-        'Run multiple distributions side-by-side (e.g. Ubuntu + Alpine)',
-        'Instant status badges displaying running vs stopped container states',
-        'One-tap quick actions for Terminal, Hardware Overview, and Settings',
-        'Fast container setup wizard via the prominent + New Container button'
+        'Run multiple distributions side-by-side (e.g. Fedora + Debian)',
+        'Live status pills and resource chips for RAM, disk, and process count',
+        'Direct Terminal and Desktop action buttons on active containers',
+        'Real-time host RAM and storage dials across all containers'
       ]
     },
     {
       id: 'terminal',
       badge: 'CONCURRENT SESSIONS',
       title: 'Multi-Tab Terminal Emulator',
-      image: 'assets/2_terminal.png',
+      image: 'assets/phoneScreenshots/2_terminal.png',
       alt: 'Linux on Android Multi-Tab Terminal Emulator',
-      desc: 'Built-in hardware-accelerated VT100/XTerm terminal emulator supporting multiple simultaneous POSIX PTY shell sessions. Switch between active containers and running processes with a single tap.',
+      desc: 'Built-in VT100/XTerm terminal emulator supporting multiple simultaneous POSIX PTY shell sessions. Switch between active tabs and containers with a single tap.',
       highlights: [
-        'Independent concurrent tabs for running background daemons and foreground shells',
-        'Termux-style 7-column pinned hotkeys grid (ESC, TAB, CTRL, ALT, cursor navigation)',
-        'Custom hotkey editor and session termination confirmation safety prompt',
-        'Full 256-color ANSI support for rich CLI utilities like top, htop, and neovim'
+        'Concurrent tabs for background services and interactive shells',
+        '7-column pinned hotkey bar (ESC, TAB, CTRL, ALT, PASTE, arrows)',
+        'Custom hotkey editor and session termination safety prompt',
+        'Full 256-color ANSI support for tools like htop, neovim, and fastfetch'
       ]
     },
     {
-      id: 'overview',
-      badge: 'LIVE HARDWARE TELEMETRY',
-      title: 'Real-Time Resource Dials & Services',
-      image: 'assets/3_container_overview.png',
-      alt: 'Linux on Android Container Overview and Resource Dials',
-      desc: 'Monitor container health at a glance with live dials for CPU load, RAM allocation, and internal storage consumption. Easily inspect listening network ports and trigger one-tap service launchers.',
+      id: 'desktop',
+      badge: 'GRAPHICAL DESKTOP',
+      title: 'Integrated XFCE4 Desktop Viewer',
+      image: 'assets/phoneScreenshots/3_desktop.png',
+      alt: 'Linux on Android Integrated XFCE4 Desktop Session',
+      desc: 'Run a full XFCE4 graphical desktop inside the app with touch trackpad navigation, keyboard toggle, and quick modifier keys, or connect over TigerVNC and noVNC.',
       highlights: [
-        'Real-time hardware dials displaying instantaneous CPU, RAM, and Disk consumption',
-        'Quick launchers for OpenSSH, Web Terminal (ttyd), and VNC Desktop',
-        'Active listening port monitor for network troubleshooting and remote access',
-        'Container lifecycle controls: Start, Stop, and Restart with live feedback'
+        'Windowed XFCE4 desktop with Thunar file manager and settings',
+        'Built-in trackpad pointer mode and modifier bar (ESC, CTRL, ALT, SUPER)',
+        'Supports TigerVNC (:5901) and browser-based noVNC (:6080)',
+        'Clipboard integration and resolution scaling for phones and tablets'
       ]
     },
     {
       id: 'software',
-      badge: '1-CLICK WORKSTATIONS',
-      title: 'Software Hub & Desktop Stacks',
-      image: 'assets/4_software_hub.png',
-      alt: 'Linux on Android Software Hub & Developer Stacks',
-      desc: 'Transform your mobile device into a graphical workstation or coding hub. Install pre-configured development stacks and full desktop environments with a single tap.',
+      badge: 'SOFTWARE HUB',
+      title: 'One-Tap Software Catalog',
+      image: 'assets/phoneScreenshots/4_software_hub.png',
+      alt: 'Linux on Android Software Hub Package Catalog',
+      desc: 'Search, filter, install, launch, and remove over 33 pre-configured desktop environments, developer runtimes, and server daemons per container.',
       highlights: [
-        'Full XFCE4 Graphical Desktop GUI with TigerVNC and browser-based noVNC',
-        'Rootless Docker tools (udocker) and Visual Studio Code Server (code-server)',
-        'Python 3 data stack, Node.js runtime, and Android SDK platform tools',
-        'Lightweight NGINX web server, embedded SQLite, and OpenSSH remote daemon'
+        'Filter across All, Installed, Available, and category tabs',
+        'One-tap start/stop controls and live installation logs',
+        'Includes XFCE4, VS Code Server, udocker, Python, Node.js, and NGINX',
+        'Add custom distribution packages directly from the catalog header'
+      ]
+    },
+    {
+      id: 'overview',
+      badge: 'CONTAINER TELEMETRY',
+      title: 'Container Overview & Services',
+      image: 'assets/phoneScreenshots/5_container_overview.png',
+      alt: 'Linux on Android Container Overview and Resource Dials',
+      desc: 'Inspect per-container RAM, disk consumption, and active processes alongside live host gauges and one-tap launchers for VNC Desktop and NGINX.',
+      highlights: [
+        'Real-time RAM and storage dials with exact free space reporting',
+        'Direct Open Terminal button and container lifecycle controls',
+        'Per-service status rows with port indicators (:5901, :80)',
+        'Quick navigation between Overview, Software, and Container Settings'
       ]
     },
     {
       id: 'distros',
-      badge: 'DISTRO CATALOG',
+      badge: 'DISTRO WIZARD',
       title: '7 Official Linux Distributions',
-      image: 'assets/5_distro_wizard.png',
+      image: 'assets/phoneScreenshots/6_distro_wizard.png',
       alt: 'Linux on Android Distro Setup Wizard',
-      desc: 'Choose from 7 officially supported Linux distributions. The setup wizard automatically detects your CPU architecture, verifies SHA256 checksums, and configures mirrors for maximum download speeds.',
+      desc: 'Four-step container wizard displaying download size and disk footprint upfront for Ubuntu, Debian, Fedora, Alpine, Arch Linux ARM, Kali, and Void.',
       highlights: [
-        'Official distributions: Ubuntu, Debian, Fedora, Alpine, Arch, Kali, and Void Linux',
-        'Automatic CPU architecture detection (ARM64, x86_64, ARMv7)',
-        'Geographic fast mirror resolution and verified rootfs tarball integrity',
-        'Customize container names, rootfs paths, and user credentials effortlessly'
+        'Transparent download size and disk usage chips before downloading',
+        'Automatic CPU architecture detection (aarch64, armv7, x86_64)',
+        'SHA256 rootfs checksum verification and fast mirror selection',
+        'Configurable container name, user credentials, and storage mounts'
+      ]
+    },
+    {
+      id: 'settings',
+      badge: 'APPEARANCE & TERMINAL',
+      title: 'Classic Palette & Terminal Themes',
+      image: 'assets/phoneScreenshots/7_settings_themes.png',
+      alt: 'Linux on Android Settings and Terminal Themes',
+      desc: 'Customize app appearance (System, Light, Dark), Material You dynamic color, and terminal color schemes including LinuxOnAndroid Classic, Dracula, and Solarized.',
+      highlights: [
+        'LinuxOnAndroid Classic Material 3 palette with Light and Dark modes',
+        'Optional Android Dynamic Color toggle',
+        'Live terminal preview when switching palettes and font sizes',
+        'Per-pixel font scaling and keyboard behavior preferences'
       ]
     },
     {
       id: 'onboarding',
-      badge: '100% USER-SPACE ROOTLESS',
-      title: 'Rootless Onboarding & Zero Setup',
-      image: 'assets/6_welcome_onboarding.png',
-      alt: 'Linux on Android Rootless Onboarding Welcome Screen',
-      desc: 'Experience the power of native Linux on Android without compromising security. Complete Linux Installer runs 100% in user-space via PRoot ptrace syscall interception.',
+      badge: 'USER-SPACE PROOT',
+      title: 'Rootless Onboarding',
+      image: 'assets/phoneScreenshots/8_welcome_onboarding.png',
+      alt: 'Linux on Android Rootless Onboarding Screen',
+      desc: 'Runs entirely in Android user-space via PRoot ptrace syscall interception without root permissions, bootloader unlocking, or partition modifications.',
       highlights: [
-        'Zero root required: runs without unlocking bootloaders or voiding warranties',
-        'Complete file isolation keeping host Android operating system completely safe',
-        'Instant onboarding: launch your first container in under 60 seconds',
-        'Automatic storage binding to access internal SD card storage seamlessly'
+        'Zero root required and no changes to Android system partitions',
+        'Isolated rootfs directories inside the app private sandbox',
+        'Guided 4-step wizard from fresh install to first shell prompt',
+        'Optional /sdcard and external SD card storage binding'
       ]
     }
   ];
@@ -171,13 +234,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const showcaseHighlights = document.getElementById('showcase-highlights');
   const showcaseCounter = document.getElementById('showcase-counter');
   const showcaseTabs = document.querySelectorAll('.showcase-tab');
-  const showcaseDots = document.querySelectorAll('.showcase-dots .dot');
   const showcaseThumbs = document.querySelectorAll('.showcase-thumbs .thumb-btn');
   const btnPrev = document.getElementById('ctrl-prev');
   const btnNext = document.getElementById('ctrl-next');
 
-  // Preload screenshot images for instant transitions
-  showcaseScreens.forEach(screen => {
+  showcaseScreens.forEach((screen) => {
     const img = new Image();
     img.src = screen.image;
   });
@@ -189,14 +250,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const data = showcaseScreens[index];
 
-    // Smooth image crossfade
     if (showcaseImg) {
       showcaseImg.classList.add('fade-out');
       setTimeout(() => {
         showcaseImg.src = data.image;
         showcaseImg.alt = data.alt;
         showcaseImg.classList.remove('fade-out');
-      }, 150);
+      }, 120);
     }
 
     if (showcaseBadge) showcaseBadge.textContent = data.badge;
@@ -205,47 +265,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (showcaseHighlights) {
       showcaseHighlights.innerHTML = data.highlights
-        .map(hl => '<div class="highlight-item"><span class="highlight-icon">✓</span><span class="highlight-text">' + hl + '</span></div>')
+        .map(
+          (hl) =>
+            `<div class="segmented-row highlight-item"><span class="highlight-icon" aria-hidden="true">${checkIconSvg}</span><span class="highlight-text">${hl}</span></div>`
+        )
         .join('');
     }
 
     if (showcaseCounter) {
-      showcaseCounter.textContent = (index + 1) + ' of ' + showcaseScreens.length;
+      showcaseCounter.textContent = `${index + 1} of ${showcaseScreens.length}`;
     }
 
-    // Update active tab button
     showcaseTabs.forEach((tab, i) => {
       tab.classList.toggle('active', i === index);
       tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
     });
 
-    // Update active dot
-    showcaseDots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === index);
-    });
-
-    // Update active thumbnail
     showcaseThumbs.forEach((thumb, i) => {
       thumb.classList.toggle('active', i === index);
     });
   }
 
-  // Showcase event listeners
-  showcaseTabs.forEach(tab => {
+  showcaseTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const idx = parseInt(tab.getAttribute('data-index'), 10);
       updateShowcase(idx);
     });
   });
 
-  showcaseDots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      const idx = parseInt(dot.getAttribute('data-index'), 10);
-      updateShowcase(idx);
-    });
-  });
-
-  showcaseThumbs.forEach(thumb => {
+  showcaseThumbs.forEach((thumb) => {
     thumb.addEventListener('click', () => {
       const idx = parseInt(thumb.getAttribute('data-index'), 10);
       updateShowcase(idx);
@@ -264,7 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Keyboard navigation when user presses Left/Right arrows and showcase is in viewport
   document.addEventListener('keydown', (e) => {
     const showcaseSection = document.getElementById('showcase');
     if (!showcaseSection) return;
@@ -279,5 +326,4 @@ document.addEventListener('DOMContentLoaded', () => {
       updateShowcase(currentShowcaseIndex + 1);
     }
   });
-
 });

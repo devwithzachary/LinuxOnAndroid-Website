@@ -4,26 +4,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linux on Android | Complete Linux Installer & PRoot Engine</title>
+  <title>Linux on Android | Complete Linux Installer &amp; PRoot Engine</title>
   <meta name="description"
-    content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 7 official Linux distributions (Ubuntu, Debian, Alpine, Arch, Kali, Void), concurrent multi-tab terminal emulation, XFCE desktop GUI, and one-click developer stacks directly to your phone or tablet.">
+    content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 7 official Linux distributions (Ubuntu, Debian, Fedora, Alpine, Arch, Kali, Void), concurrent multi-tab terminal emulation, XFCE desktop GUI, and one-click developer stacks directly to your phone or tablet.">
   <meta name="keywords"
     content="Linux on Android, Complete Linux Installer, PRoot Android, Ubuntu on Android, Debian Android, Alpine Linux, Arch Linux, Kali Linux, Void Linux, Rootless Linux, Android Linux terminal, XFCE Android, CLI developer tools">
   <link rel="canonical" href="https://linuxonandroid.com/">
 
   <!-- OpenGraph & Social Meta -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Linux on Android | Complete Linux Installer & PRoot Engine">
-  <meta property="og:description" content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 7 official Linux distributions, concurrent multi-tab terminal, and 1-click desktop stacks.">
+  <meta property="og:title" content="Linux on Android | Complete Linux Installer &amp; PRoot Engine">
+  <meta property="og:description"
+    content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 7 official Linux distributions, concurrent multi-tab terminal, and 1-click desktop stacks.">
   <meta property="og:url" content="https://linuxonandroid.com/">
-  <meta property="og:image" content="https://linuxonandroid.com/assets/1_dashboard.png">
+  <meta property="og:image" content="https://linuxonandroid.com/assets/phoneScreenshots/1_dashboard.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+
+  <!-- Early Theme Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('loa-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Icons & Styles -->
   <link rel="icon" type="image/png" href="assets/logo.png">
@@ -36,885 +49,1147 @@
 
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- Global Header -->
   <header class="navbar">
     <div class="container">
       <a href="#" class="brand" data-umami-event="click-brand-logo">
-        <img src="assets/logo.png" alt="Linux on Android Logo" class="brand-logo">
-        <span class="brand-name">Linux on Android</span>
+        <img src="assets/logo.png" alt="Linux on Android Logo" class="brand-logo" width="36" height="36">
+        <span>Linux on Android</span>
       </a>
 
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
-      <nav class="nav-links" id="nav-links">
-        <a href="#features" data-umami-event="click-nav-features">Features</a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#features" data-umami-event="click-nav-features">Architecture</a>
         <a href="#showcase" data-umami-event="click-nav-showcase">Screenshots</a>
         <a href="#distros" data-umami-event="click-nav-distros">Distributions</a>
-        <a href="#stacks" data-umami-event="click-nav-stacks">Stacks</a>
-        <a href="#history" data-umami-event="click-nav-history">Heritage</a>
-        <a href="#setup" data-umami-event="click-nav-setup">Install</a>
-        <a href="https://discord.gg/QdT9yCrKmV" target="_blank" rel="noopener" class="nav-btn"
-          data-umami-event="click-nav-discord">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.894.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-          </svg>
-          Discord
-        </a>
-        <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener" class="nav-btn"
-          data-umami-event="click-nav-github">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-          GitHub
-        </a>
+        <a href="#stacks" data-umami-event="click-nav-stacks">Software</a>
+        <a href="#history" data-umami-event="click-nav-history">History</a>
       </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme"
+          aria-pressed="false">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <a href="#setup" class="nav-download-btn" data-umami-event="click-nav-setup">Download</a>
+
+        <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle Navigation Menu"
+          aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <a href="#setup" class="badge" data-umami-event="click-badge-version">
-            <span class="badge-tag">
-              <span class="badge-dot"></span>
-              v1.7.2 Live
-            </span>
-            <span class="badge-text">on F-Droid &amp; Google Play</span>
-            <svg class="badge-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <h1 class="hero-title">
-            Run Full <span class="gradient-text">Linux Desktops & Multi-Distro CLI</span> on Android
-          </h1>
-          <p class="hero-description">
-            Complete Linux Installer brings 7 official Linux distributions (Ubuntu, Debian, Fedora, Alpine, Arch, Kali, Void),
-            concurrent multi-tab terminal emulation, XFCE desktop GUI, and one-click developer stacks directly to your
-            Android device - 100% rootless!
-          </p>
-          <div class="hero-ctas">
-            <a href="https://f-droid.org/packages/com.devwithzachary.completelinuxinstaller/"
-              target="_blank" rel="noopener" class="btn-primary btn-fdroid"
-              data-umami-event="click-fdroid-hero">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M20.472 10.081H3.528c-.877 0-1.589.711-1.589 1.589v10.59c0 .877.711 1.589 1.589 1.589h16.944c.877 0 1.589-.711 1.589-1.589V11.67c0-.878-.712-1.589-1.589-1.589zm-8.472 12.444c-3.066 0-5.56-2.494-5.56-5.56s2.494-5.56 5.56-5.56 5.56 2.494 5.56 5.56-2.494 5.56-5.56 5.56zm0-10.114c-2.511 0-4.554 2.043-4.554 4.554s2.043 4.554 4.554 4.554 4.554-2.043 4.554-4.554-2.043-4.554-4.554-4.554zm0 7.863c-1.563 0-2.881-1.103-3.221-2.568h1.67c.275.581.859.979 1.551.979.96 0 1.721-.761 1.721-1.721s-.761-1.721-1.721-1.721c-.649 0-1.2.352-1.493.874H8.805c.378-1.412 1.669-2.462 3.195-2.462 1.818 0 3.309 1.491 3.309 3.309 0 1.819-1.491 3.31-3.309 3.31zm11.849-19.878l-1.818 2.353c-.164-.058-.339-.095-.523-.095H3.528c-.184 0-.358.038-.523.095L1.187.41C1.066.248.877.157.675.151.435.157.272.251.156.389l1.909 2.471c-.068.176-.109.366-.109.566v3.707c0 .877.711 1.589 1.589 1.589h16.944c.877 0 1.589-.711 1.589-1.589V3.426c0-.2-.041-.39-.109-.566l1.909-2.471c.285-.398.054-.746-.012-.824-.121-.162-.31-.254-.512-.259-.24.007-.403.101-.519.239zM6.904 8.228c-.987 0-1.787-.8-1.787-1.787s.8-1.787 1.787-1.787 1.787.8 1.787 1.787-.8 1.787-1.787 1.787zm10.325 0c-.987 0-1.787-.8-1.787-1.787s.8-1.787 1.787-1.787 1.787.8 1.787 1.787-.8 1.787-1.787 1.787z" />
-              </svg>
-              Get it on F-Droid
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.devwithzachary.completelinuxinstaller"
-              target="_blank" rel="noopener" class="btn-primary btn-playstore"
-              data-umami-event="click-playstore-hero">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M3.609 1.814L13.792 12 3.61 22.186A2.373 2.373 0 013 20.5v-17c0-.678.274-1.303.609-1.686zM15.207 13.414l2.9-2.9-2.9-2.9-2.122 2.121 2.122 2.779zM18.814 11.207l2.9 2.9a2.37 2.37 0 010 3.355l-2.9 2.9-2.121-2.121 2.121-7.034z" />
-              </svg>
-              Get it on Google Play
-            </a>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
-              class="btn-secondary" data-umami-event="click-github-hero">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              View on GitHub
-            </a>
-          </div>
-          <div class="hero-subtext" style="margin-top: 14px; font-size: 0.85rem; color: #a1a1aa;">
-            Want pre-release builds? <a
-              href="https://play.google.com/apps/testing/com.devwithzachary.completelinuxinstaller" target="_blank"
-              rel="noopener" style="color: #10b981; text-decoration: underline;"
-              data-umami-event="click-openbeta-hero">Join Open Beta Testing Track</a>
-          </div>
-        </div>
-
-        <div class="hero-mockup-wrapper">
-          <div class="hero-mockup-glow"></div>
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <img src="assets/1_dashboard.png" alt="Linux on Android Multi-Container Dashboard" width="340" height="755" fetchpriority="high">
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-meta-row">
+              <span class="status-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Open Source &middot; No Root Required
+              </span>
+              <span class="mono-chip">v1.9.0</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Stats Ribbon -->
-  <section class="stats-section">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-num">7</div>
-          <div class="stat-label">Linux Distros (Ubuntu, Fedora, Arch, ...)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">Multi-Tab</div>
-          <div class="stat-label">Concurrent POSIX PTY Terminals</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Rootless User-Space PRoot Engine</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">XFCE4</div>
-          <div class="stat-label">Graphical Desktop GUI (VNC / noVNC)</div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <h1 class="hero-title">
+              Run real Linux containers on Android without root.
+            </h1>
 
-  <!-- Interactive Screenshots Showcase -->
-  <section class="showcase-section" id="showcase">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Visual Walkthrough</div>
-        <h2 class="section-title">Explore Linux on Android in Action</h2>
-        <p class="section-subtitle">From multi-container management to concurrent terminal tabs and 1-click desktop stacks, explore the native Android interface.</p>
-      </div>
-
-      <!-- Showcase Tabs Bar -->
-      <div class="showcase-tabs-wrapper">
-        <div class="showcase-tabs" role="tablist">
-          <button class="showcase-tab active" data-index="0" role="tab" aria-selected="true" data-umami-event="click-showcase-tab-dashboard">
-            <span class="tab-icon">📱</span>
-            <span class="tab-text">Dashboard</span>
-          </button>
-          <button class="showcase-tab" data-index="1" role="tab" aria-selected="false" data-umami-event="click-showcase-tab-terminal">
-            <span class="tab-icon">⚡</span>
-            <span class="tab-text">Terminal</span>
-          </button>
-          <button class="showcase-tab" data-index="2" role="tab" aria-selected="false" data-umami-event="click-showcase-tab-overview">
-            <span class="tab-icon">📊</span>
-            <span class="tab-text">System Dials</span>
-          </button>
-          <button class="showcase-tab" data-index="3" role="tab" aria-selected="false" data-umami-event="click-showcase-tab-software">
-            <span class="tab-icon">🛠️</span>
-            <span class="tab-text">Software Hub</span>
-          </button>
-          <button class="showcase-tab" data-index="4" role="tab" aria-selected="false" data-umami-event="click-showcase-tab-distros">
-            <span class="tab-icon">🐧</span>
-            <span class="tab-text">Distro Wizard</span>
-          </button>
-          <button class="showcase-tab" data-index="5" role="tab" aria-selected="false" data-umami-event="click-showcase-tab-onboarding">
-            <span class="tab-icon">🚀</span>
-            <span class="tab-text">100% Rootless</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Main Showcase Container -->
-      <div class="showcase-display">
-        <!-- Phone Frame Column -->
-        <div class="showcase-mockup-col">
-          <div class="phone-frame showcase-phone">
-            <div class="phone-screen">
-              <img id="showcase-img" src="assets/1_dashboard.png" alt="Linux on Android Multi-Container Dashboard" width="340" height="755">
-            </div>
-          </div>
-        </div>
-
-        <!-- Explanatory Details Card Column -->
-        <div class="showcase-details-col">
-          <div class="showcase-card">
-            <div class="showcase-badge" id="showcase-badge">CONTAINER MANAGEMENT</div>
-            <h3 class="showcase-title" id="showcase-title">Multi-Container Dashboard</h3>
-            <p class="showcase-desc" id="showcase-desc">
-              Manage multiple isolated Linux environments on a single Android device. Start, stop, monitor, or launch interactive sessions for each container independently with clear status indicators and quick action shortcuts.
+            <p class="hero-description">
+              Complete Linux Installer runs isolated user-space Linux environments on stock Android via PRoot. Launch
+              concurrent PTY terminals, XFCE4 desktops, and native packages with zero system modifications.
             </p>
 
-            <div class="showcase-highlights" id="showcase-highlights">
-              <div class="highlight-item">
-                <span class="highlight-icon">✓</span>
-                <span class="highlight-text">Run multiple distributions side-by-side (e.g. Ubuntu + Alpine)</span>
+            <div class="hero-chips">
+              <span class="mono-chip">Ubuntu</span>
+              <span class="mono-chip">Debian</span>
+              <span class="mono-chip">Fedora</span>
+              <span class="mono-chip">Alpine</span>
+              <span class="mono-chip">PRoot</span>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="#setup" class="btn-primary" data-umami-event="click-badge-version">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Complete Linux Installer
+              </a>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-github-hero">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                View on GitHub
+              </a>
+            </div>
+
+            <div class="hero-stores">
+              <span>Install via:</span>
+              <a href="https://f-droid.org/packages/com.devwithzachary.completelinuxinstaller/" target="_blank"
+                rel="noopener" data-umami-event="click-fdroid-hero">F-Droid</a>
+              <span class="hero-stores-sep" aria-hidden="true">&middot;</span>
+              <a href="https://play.google.com/store/apps/details?id=com.devwithzachary.completelinuxinstaller"
+                target="_blank" rel="noopener" data-umami-event="click-playstore-hero">Google Play</a>
+              <span class="hero-stores-sep" aria-hidden="true">&middot;</span>
+              <a href="https://play.google.com/apps/testing/com.devwithzachary.completelinuxinstaller" target="_blank"
+                rel="noopener" data-umami-event="click-openbeta-hero">Open Beta</a>
+            </div>
+          </div>
+
+          <div class="hero-phone-col">
+            <div class="hero-phone-stack">
+              <div class="phone-frame">
+                <img src="assets/phoneScreenshots/1_dashboard.png"
+                  alt="Complete Linux Installer dashboard showing active containers and RAM gauges" width="300"
+                  height="667" fetchpriority="high">
               </div>
-              <div class="highlight-item">
-                <span class="highlight-icon">✓</span>
-                <span class="highlight-text">Instant status badges displaying running vs stopped container states</span>
+              <div class="phone-frame hero-phone-offset">
+                <img src="assets/phoneScreenshots/2_terminal.png"
+                  alt="Complete Linux Installer multi-tab terminal running Fedora 45 on aarch64" width="300"
+                  height="667">
               </div>
-              <div class="highlight-item">
-                <span class="highlight-icon">✓</span>
-                <span class="highlight-text">One-tap quick actions for Terminal, Hardware Overview, and Settings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Bento Grid -->
+    <section class="section-block-alt" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Core Capabilities</div>
+          <h2 class="section-title">Built for real Linux workflows on Android</h2>
+          <p class="section-subtitle">
+            Each container runs its own root filesystem inside the app sandbox with native terminal emulation,
+            graphical desktop support, and local hardware monitoring.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card-high bento-wide">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3 class="bento-title">Full Terminal &amp; Desktop Sessions</h3>
+            <p class="bento-text">
+              Run concurrent VT100/XTerm POSIX PTY tabs with a configurable 7-column hotkey bar, or launch an XFCE4
+              graphical desktop inside the built-in viewer, TigerVNC (<span class="mono-chip mono-chip-inline">:5901</span>),
+              or browser-based noVNC (<span class="mono-chip mono-chip-inline">:6080</span>).
+            </p>
+            <div class="bento-chips">
+              <span class="mono-chip">POSIX PTY</span>
+              <span class="mono-chip">XFCE4</span>
+              <span class="mono-chip">TigerVNC :5901</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card-low bento-narrow">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <h3 class="bento-title">Live RAM &amp; Storage Telemetry</h3>
+            <p class="bento-text">
+              Track host and per-container RAM allocation, disk consumption, process counts, and active listening ports
+              locally on device with zero external analytics.
+            </p>
+            <div class="bento-chips">
+              <span class="mono-chip">RAM &amp; disk dials</span>
+              <span class="mono-chip">port status</span>
+              <span class="mono-chip">local only</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card-low bento-narrow">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+              </svg>
+            </div>
+            <h3 class="bento-title">Multiple Isolated RootFS Containers</h3>
+            <p class="bento-text">
+              Install and switch between independent Linux distributions side-by-side inside the app sandbox with
+              optional <span class="mono-chip mono-chip-inline">/sdcard</span> and
+              <span class="mono-chip mono-chip-inline">/media/sdcard</span> bind mounts.
+            </p>
+            <div class="bento-chips">
+              <span class="mono-chip">multi-container</span>
+              <span class="mono-chip">/sdcard bind</span>
+              <span class="mono-chip">sandboxed</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card-high bento-wide">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3 class="bento-title">Non-Root PRoot Architecture</h3>
+            <p class="bento-text">
+              Translates system calls in Android user-space via ptrace so unmodified distribution binaries run without
+              root, unlocked bootloaders, or partition edits. Rootfs archives are SHA256-verified before extraction.
+            </p>
+            <div class="bento-chips">
+              <span class="mono-chip">PRoot ptrace</span>
+              <span class="mono-chip">no root</span>
+              <span class="mono-chip">SHA256 verified</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshots Showcase -->
+    <section class="section-block" id="showcase">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">App Walkthrough</div>
+          <h2 class="section-title">Inside the Android app</h2>
+          <p class="section-subtitle">
+            Browse the eight core screens from the Material 3 Classic interface, from container management and PTY
+            terminals to XFCE4 desktop sessions and theme controls.
+          </p>
+        </div>
+
+        <div class="showcase-tabs-wrapper">
+          <div class="showcase-tabs" role="tablist" aria-label="App screenshots">
+            <button class="showcase-tab active" data-index="0" type="button" role="tab" aria-selected="true"
+              data-umami-event="click-showcase-tab-dashboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+            <button class="showcase-tab" data-index="1" type="button" role="tab" aria-selected="false"
+              data-umami-event="click-showcase-tab-terminal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              <span>Terminal</span>
+            </button>
+            <button class="showcase-tab" data-index="2" type="button" role="tab" aria-selected="false"
+              data-umami-event="click-showcase-tab-desktop">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>Desktop</span>
+            </button>
+            <button class="showcase-tab" data-index="3" type="button" role="tab" aria-selected="false"
+              data-umami-event="click-showcase-tab-software">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+              <span>Software Hub</span>
+            </button>
+            <button class="showcase-tab" data-index="4" type="button" role="tab" aria-selected="false"
+              data-umami-event="click-showcase-tab-overview">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+              <span>Overview</span>
+            </button>
+            <button class="showcase-tab" data-index="5" type="button" role="tab" aria-selected="false"
+              data-umami-event="click-showcase-tab-distros">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+              <span>Distro Wizard</span>
+            </button>
+            <button class="showcase-tab" data-index="6" type="button" role="tab" aria-selected="false"
+              data-umami-event="click-showcase-tab-settings">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Themes</span>
+            </button>
+            <button class="showcase-tab" data-index="7" type="button" role="tab" aria-selected="false"
+              data-umami-event="click-showcase-tab-onboarding">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Onboarding</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-display">
+          <div class="phone-frame showcase-phone">
+            <img id="showcase-img" src="assets/phoneScreenshots/1_dashboard.png"
+              alt="Linux on Android Multi-Container Dashboard" width="300" height="667">
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-card-top">
+              <span class="showcase-badge" id="showcase-badge">CONTAINER MANAGEMENT</span>
+              <span class="showcase-counter" id="showcase-counter">1 of 8</span>
+            </div>
+
+            <h3 class="showcase-title" id="showcase-title">Multi-Container Dashboard</h3>
+            <p class="showcase-desc" id="showcase-desc">
+              Manage multiple isolated Linux environments on a single Android device. Start, monitor, or launch
+              terminal and desktop sessions per container with live RAM, disk, and process counts.
+            </p>
+
+            <div class="segmented-group showcase-highlights" id="showcase-highlights">
+              <div class="segmented-row highlight-item">
+                <span class="highlight-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="highlight-text">Run multiple distributions side-by-side (e.g. Fedora + Debian)</span>
               </div>
-              <div class="highlight-item">
-                <span class="highlight-icon">✓</span>
-                <span class="highlight-text">Fast container setup wizard via the prominent + New Container button</span>
+              <div class="segmented-row highlight-item">
+                <span class="highlight-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="highlight-text">Live status pills and resource chips for RAM, disk, and process count</span>
+              </div>
+              <div class="segmented-row highlight-item">
+                <span class="highlight-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="highlight-text">Direct Terminal and Desktop action buttons on active containers</span>
+              </div>
+              <div class="segmented-row highlight-item">
+                <span class="highlight-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="highlight-text">Real-time host RAM and storage dials across all containers</span>
               </div>
             </div>
 
-            <!-- Navigation Controls -->
             <div class="showcase-controls">
               <div class="showcase-arrows">
-                <button class="ctrl-btn" id="ctrl-prev" aria-label="Previous screenshot" data-umami-event="click-showcase-prev">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <button class="ctrl-btn" id="ctrl-prev" type="button" aria-label="Previous screenshot"
+                  data-umami-event="click-showcase-prev">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
                   <span>Prev</span>
                 </button>
-                <button class="ctrl-btn" id="ctrl-next" aria-label="Next screenshot" data-umami-event="click-showcase-next">
+                <button class="ctrl-btn" id="ctrl-next" type="button" aria-label="Next screenshot"
+                  data-umami-event="click-showcase-next">
                   <span>Next</span>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
                 </button>
               </div>
-
-              <div class="showcase-dots" id="showcase-dots" role="tablist">
-                <span class="dot active" data-index="0" role="button" aria-label="Go to screenshot 1"></span>
-                <span class="dot" data-index="1" role="button" aria-label="Go to screenshot 2"></span>
-                <span class="dot" data-index="2" role="button" aria-label="Go to screenshot 3"></span>
-                <span class="dot" data-index="3" role="button" aria-label="Go to screenshot 4"></span>
-                <span class="dot" data-index="4" role="button" aria-label="Go to screenshot 5"></span>
-                <span class="dot" data-index="5" role="button" aria-label="Go to screenshot 6"></span>
-              </div>
-
-              <div class="showcase-counter" id="showcase-counter">1 of 6</div>
             </div>
 
-            <!-- Miniature Thumbnails Bar -->
             <div class="showcase-thumbs">
-              <button class="thumb-btn active" data-index="0" aria-label="View Dashboard screenshot">
-                <img src="assets/1_dashboard.png" alt="Dashboard thumbnail" loading="lazy">
+              <button class="thumb-btn active" data-index="0" type="button" aria-label="View Dashboard screenshot">
+                <img src="assets/phoneScreenshots/1_dashboard.png" alt="Dashboard thumbnail" width="64" height="142"
+                  loading="lazy">
                 <span class="thumb-caption">Dashboard</span>
               </button>
-              <button class="thumb-btn" data-index="1" aria-label="View Terminal screenshot">
-                <img src="assets/2_terminal.png" alt="Terminal thumbnail" loading="lazy">
+              <button class="thumb-btn" data-index="1" type="button" aria-label="View Terminal screenshot">
+                <img src="assets/phoneScreenshots/2_terminal.png" alt="Terminal thumbnail" width="64" height="142"
+                  loading="lazy">
                 <span class="thumb-caption">Terminal</span>
               </button>
-              <button class="thumb-btn" data-index="2" aria-label="View Overview screenshot">
-                <img src="assets/3_container_overview.png" alt="Overview thumbnail" loading="lazy">
-                <span class="thumb-caption">Dials</span>
+              <button class="thumb-btn" data-index="2" type="button" aria-label="View Desktop screenshot">
+                <img src="assets/phoneScreenshots/3_desktop.png" alt="Desktop thumbnail" width="64" height="142"
+                  loading="lazy">
+                <span class="thumb-caption">Desktop</span>
               </button>
-              <button class="thumb-btn" data-index="3" aria-label="View Software Hub screenshot">
-                <img src="assets/4_software_hub.png" alt="Software Hub thumbnail" loading="lazy">
-                <span class="thumb-caption">Stacks</span>
+              <button class="thumb-btn" data-index="3" type="button" aria-label="View Software Hub screenshot">
+                <img src="assets/phoneScreenshots/4_software_hub.png" alt="Software Hub thumbnail" width="64" height="142"
+                  loading="lazy">
+                <span class="thumb-caption">Software</span>
               </button>
-              <button class="thumb-btn" data-index="4" aria-label="View Distro Wizard screenshot">
-                <img src="assets/5_distro_wizard.png" alt="Distro Wizard thumbnail" loading="lazy">
+              <button class="thumb-btn" data-index="4" type="button" aria-label="View Container Overview screenshot">
+                <img src="assets/phoneScreenshots/5_container_overview.png" alt="Container Overview thumbnail"
+                  width="64" height="142" loading="lazy">
+                <span class="thumb-caption">Overview</span>
+              </button>
+              <button class="thumb-btn" data-index="5" type="button" aria-label="View Distro Wizard screenshot">
+                <img src="assets/phoneScreenshots/6_distro_wizard.png" alt="Distro Wizard thumbnail" width="64"
+                  height="142" loading="lazy">
                 <span class="thumb-caption">Distros</span>
               </button>
-              <button class="thumb-btn" data-index="5" aria-label="View Onboarding screenshot">
-                <img src="assets/6_welcome_onboarding.png" alt="Onboarding thumbnail" loading="lazy">
-                <span class="thumb-caption">Rootless</span>
+              <button class="thumb-btn" data-index="6" type="button" aria-label="View Settings and Themes screenshot">
+                <img src="assets/phoneScreenshots/7_settings_themes.png" alt="Settings and Themes thumbnail"
+                  width="64" height="142" loading="lazy">
+                <span class="thumb-caption">Themes</span>
+              </button>
+              <button class="thumb-btn" data-index="7" type="button" aria-label="View Onboarding screenshot">
+                <img src="assets/phoneScreenshots/8_welcome_onboarding.png" alt="Onboarding thumbnail" width="64"
+                  height="142" loading="lazy">
+                <span class="thumb-caption">Welcome</span>
               </button>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features Section -->
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Core Capabilities</div>
-        <h2 class="section-title">Everything You Need for Mobile Desktop & CLI</h2>
-        <p class="section-subtitle">Turn any Android phone or tablet into a full graphical desktop environment or portable Linux development workstation.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🔒</div>
-          <h3 class="feature-title">100% Rootless Security</h3>
-          <p class="feature-text">Operates entirely in Android user-space via native PRoot ptrace system call interception. No root access, bootloader unlocking, or Knox tripping required.</p>
+    <!-- Supported Distributions (Segmented Grouped List) -->
+    <section class="section-block-alt" id="distros">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Distribution Catalog</div>
+          <h2 class="section-title">Supported Linux distributions</h2>
+          <p class="section-subtitle">
+            The container wizard detects your device architecture, resolves mirrors, and verifies rootfs SHA256
+            checksums before extraction.
+          </p>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">🐧</div>
-          <h3 class="feature-title">7 Official Linux Distros</h3>
-          <p class="feature-text">First-class support for Ubuntu, Debian 12, Fedora 44, Alpine Linux 3.21, Arch Linux, Kali Linux, and Void Linux with automatic mirror detection and rootfs SHA256 integrity verification.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3 class="feature-title">Concurrent Multi-Tab Terminal</h3>
-          <p class="feature-text">Built-in VT100/XTerm terminal emulator supporting multiple simultaneous POSIX PTY shell sessions, Termux-style 7-column pinned hotkey grid, custom hotkey editor, and session stop protection.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🖥️</div>
-          <h3 class="feature-title">Full Graphical Desktop (GUI)</h3>
-          <p class="feature-text">One-click installation of a lightweight XFCE 4 desktop environment with TigerVNC server and web-based noVNC streaming for windowed desktop productivity on phone or tablet screens.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3 class="feature-title">Real-Time System Telemetry</h3>
-          <p class="feature-text">Live hardware gauges displaying instantaneous CPU utilization, RAM consumption dials, internal storage tracking, and active listening port detection.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📁</div>
-          <h3 class="feature-title">Storage & SD Card Mounting</h3>
-          <p class="feature-text">Automatic mounting of Android storage (<code class="prompt">/sdcard</code>) and external SD cards (<code class="prompt">/media/sdcard</code>) alongside Link2Symlink SELinux compatibility for easy file sharing.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Supported Distributions Grid -->
-  <section class="distros-section" id="distros">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Distribution Catalog</div>
-        <h2 class="section-title">Choose Your Preferred Linux Distribution</h2>
-        <p class="section-subtitle">Deploy the ideal operating system for your workflow, from ultra-lightweight containers to bleeding-edge rolling environments.</p>
-      </div>
-
-      <div class="distros-grid">
-        <!-- Ubuntu -->
-        <div class="distro-card">
-          <div class="distro-header">
-            <div class="distro-icon-wrapper" style="background: rgba(233, 84, 32, 0.15); color: #E95420;">
-              <span class="distro-symbol">U</span>
-            </div>
-            <div>
-              <h3 class="distro-name">Ubuntu 24.04 LTS</h3>
-              <span class="distro-tag">Noble Numbat • APT</span>
-            </div>
-          </div>
-          <p class="distro-desc">The standard in Linux computing. Features Long-Term Support stability, an enormous software package repository, and broad toolchain compatibility.</p>
-          <div class="distro-footer">
-            <span class="distro-meta">Recommended for Beginners & Servers</span>
-          </div>
-        </div>
-
-        <!-- Debian -->
-        <div class="distro-card">
-          <div class="distro-header">
-            <div class="distro-icon-wrapper" style="background: rgba(215, 10, 83, 0.15); color: #D70A53;">
-              <span class="distro-symbol">D</span>
-            </div>
-            <div>
-              <h3 class="distro-name">Debian 12</h3>
-              <span class="distro-tag">Bookworm • APT</span>
-            </div>
-          </div>
-          <p class="distro-desc">The rock-solid universal operating system. Renowned for mission-critical reliability, predictable packages, and rock-solid system stability.</p>
-          <div class="distro-footer">
-            <span class="distro-meta">Ideal for Headless Services & Long-running Daemons</span>
-          </div>
-        </div>
-
-        <!-- Fedora -->
-        <div class="distro-card">
-          <div class="distro-header">
-            <div class="distro-icon-wrapper" style="background: rgba(81, 162, 218, 0.15); color: #51A2DA;">
-              <span class="distro-symbol">F</span>
-            </div>
-            <div>
-              <h3 class="distro-name">Fedora 44</h3>
-              <span class="distro-tag">RPM • DNF Package Manager</span>
-            </div>
-          </div>
-          <p class="distro-desc">Modern Red Hat-family distribution delivering the latest upstream innovations, GCC toolchains, and system libraries via the high-performance DNF package manager.</p>
-          <div class="distro-footer">
-            <span class="distro-meta">Ideal for Red Hat Developers & Modern Stacks</span>
-          </div>
-        </div>
-
-        <!-- Alpine -->
-        <div class="distro-card">
-          <div class="distro-header">
-            <div class="distro-icon-wrapper" style="background: rgba(13, 89, 137, 0.15); color: #0D5989;">
-              <span class="distro-symbol">A</span>
-            </div>
-            <div>
-              <h3 class="distro-name">Alpine Linux 3.21</h3>
-              <span class="distro-tag">musl libc • APK</span>
-            </div>
-          </div>
-          <p class="distro-desc">Ultra-compact, security-oriented distribution based on musl libc and busybox. The rootfs is roughly 5MB, making it lightning-fast to download and launch.</p>
-          <div class="distro-footer">
-            <span class="distro-meta">Ideal for Resource-Constrained Devices</span>
-          </div>
-        </div>
-
-        <!-- Arch -->
-        <div class="distro-card">
-          <div class="distro-header">
-            <div class="distro-icon-wrapper" style="background: rgba(23, 147, 209, 0.15); color: #1793D1;">
-              <span class="distro-symbol">A</span>
-            </div>
-            <div>
-              <h3 class="distro-name">Arch Linux</h3>
-              <span class="distro-tag">Rolling Release • Pacman</span>
-            </div>
-          </div>
-          <p class="distro-desc">Bleeding-edge rolling release distribution delivering the latest upstream Linux software packages and kernels via the blazing fast pacman package manager.</p>
-          <div class="distro-footer">
-            <span class="distro-meta">Ideal for Power Users & Modern Toolchains</span>
-          </div>
-        </div>
-
-        <!-- Kali -->
-        <div class="distro-card">
-          <div class="distro-header">
-            <div class="distro-icon-wrapper" style="background: rgba(85, 127, 250, 0.15); color: #557FFA;">
-              <span class="distro-symbol">K</span>
-            </div>
-            <div>
-              <h3 class="distro-name">Kali Linux</h3>
-              <span class="distro-tag">Rolling • Security Tools</span>
-            </div>
-          </div>
-          <p class="distro-desc">The gold standard in information security, penetration testing, and digital forensics. Access thousands of ethical hacking and security auditing packages on your phone.</p>
-          <div class="distro-footer">
-            <span class="distro-meta">Ideal for Security Audits & Network Analysis</span>
-          </div>
-        </div>
-
-        <!-- Void -->
-        <div class="distro-card">
-          <div class="distro-header">
-            <div class="distro-icon-wrapper" style="background: rgba(71, 140, 77, 0.15); color: #478C4D;">
-              <span class="distro-symbol">V</span>
-            </div>
-            <div>
-              <h3 class="distro-name">Void Linux</h3>
-              <span class="distro-tag">Independent • XBPS</span>
-            </div>
-          </div>
-          <p class="distro-desc">An independent, general-purpose Linux distribution built from scratch. Utilizes the lightweight XBPS package manager and minimalist runit init architecture.</p>
-          <div class="distro-footer">
-            <span class="distro-meta">Ideal for Minimalist Non-Systemd Workflows</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Software Stacks Showcase -->
-  <section class="stacks-section" id="stacks">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">One-Click Software Stacks</div>
-        <h2 class="section-title">Pre-Configured Desktop & Developer Workstations</h2>
-        <p class="section-subtitle">Install complete desktop environments and CLI developer stacks with a single tap in the Software Hub.</p>
-      </div>
-
-      <div class="tab-nav">
-        <button class="tab-btn active" data-stack="xfce" data-umami-event="click-stack-tab-xfce">XFCE4 Desktop</button>
-        <button class="tab-btn" data-stack="docker" data-umami-event="click-stack-tab-docker">Docker & udocker</button>
-        <button class="tab-btn" data-stack="vscode" data-umami-event="click-stack-tab-vscode">VS Code Server</button>
-        <button class="tab-btn" data-stack="ttyd" data-umami-event="click-stack-tab-ttyd">Web Terminal</button>
-        <button class="tab-btn" data-stack="node" data-umami-event="click-stack-tab-node">Node.js Stack</button>
-        <button class="tab-btn" data-stack="python" data-umami-event="click-stack-tab-python">Python 3 Stack</button>
-        <button class="tab-btn" data-stack="android" data-umami-event="click-stack-tab-android">Android Dev Tools</button>
-        <button class="tab-btn" data-stack="nginx" data-umami-event="click-stack-tab-nginx">NGINX & SQLite</button>
-        <button class="tab-btn" data-stack="ssh" data-umami-event="click-stack-tab-ssh">OpenSSH Server</button>
-      </div>
-
-      <div class="stack-content">
-        <!-- XFCE Desktop Panel -->
-        <div class="stack-panel active" id="stack-xfce">
-          <div class="stack-info">
-            <h3>XFCE4 Graphical Desktop & VNC</h3>
-            <p>Full-featured, lightweight graphical desktop environment with XFCE4, TigerVNC server, and browser-accessible noVNC. Includes mouse emulation, clipboard sync, and window manager.</p>
-            <div class="tag-list">
-              <span class="tag-item">xfce4</span>
-              <span class="tag-item">xfce4-terminal</span>
-              <span class="tag-item">tigervnc-standalone-server</span>
-              <span class="tag-item">novnc</span>
-              <span class="tag-item">websockify</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-xfce">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+        <div class="segmented-group">
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Ubuntu 26.04 LTS</h3>
+                <span class="distro-role">Official LTS</span>
               </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
+              <p class="distro-desc">
+                Long-Term Support Ubuntu base rootfs with broad toolchain availability and APT package repositories.
+              </p>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">vncserver :1 -geometry 1280x720</span></p>
-              <p class="output">New 'android:1 (ubuntu)' desktop is android:1</p>
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">websockify --web /usr/share/novnc 6080 localhost:5901</span></p>
-              <p class="output">WebSocket server settings:</p>
-              <p class="output">  - Listen on :6080</p>
-              <p class="output">  - Web server active at /usr/share/novnc</p>
+            <div class="distro-specs">
+              <span class="mono-chip">apt</span>
+              <span class="mono-chip">aarch64 / armv7 / x86_64</span>
+              <span class="mono-chip">33 MB dl</span>
+              <span class="mono-chip">450 MB disk</span>
             </div>
           </div>
-        </div>
 
-        <!-- Docker & udocker Panel -->
-        <div class="stack-panel" id="stack-docker">
-          <div class="stack-info">
-            <h3>Rootless Docker Tools (udocker)</h3>
-            <p>Pull and run standard container images from Docker Hub directly in user space without root access, unlocked bootloaders, or Linux kernel cgroups. Includes native CLI delegation for both docker and docker-compose commands.</p>
-            <div class="tag-list">
-              <span class="tag-item">udocker</span>
-              <span class="tag-item">docker-cli</span>
-              <span class="tag-item">docker-compose</span>
-              <span class="tag-item">rootless-engine</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-docker">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Debian 13 (Trixie)</h3>
+                <span class="distro-role">Stable Base</span>
               </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
+              <p class="distro-desc">
+                Minimal-footprint Debian Trixie rootfs suited for long-running background services and predictable
+                packages.
+              </p>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">docker pull alpine:latest</span></p>
-              <p class="output">latest: Pulling from library/alpine</p>
-              <p class="output">Digest: sha256:beef... Status: Downloaded newer image</p>
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">docker run -it alpine sh</span></p>
-              <p class="output">/ # echo "Hello from Docker in user-space!"</p>
-              <p class="output">Hello from Docker in user-space!</p>
+            <div class="distro-specs">
+              <span class="mono-chip">apt</span>
+              <span class="mono-chip">aarch64 / armv7 / x86_64</span>
+              <span class="mono-chip">29 MB dl</span>
+              <span class="mono-chip">250 MB disk</span>
             </div>
           </div>
-        </div>
 
-        <!-- VS Code Server Panel -->
-        <div class="stack-panel" id="stack-vscode">
-          <div class="stack-info">
-            <h3>Visual Studio Code Server (code-server)</h3>
-            <p>Run a full Visual Studio Code IDE inside your container, accessible from any browser on your tablet, phone, or local Wi-Fi. Includes the full VS Code extension marketplace, syntax highlighting, Git integration, and integrated terminal.</p>
-            <div class="tag-list">
-              <span class="tag-item">code-server</span>
-              <span class="tag-item">extensions</span>
-              <span class="tag-item">port 8443</span>
-              <span class="tag-item">browser-ide</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-vscode">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Fedora 45</h3>
+                <span class="distro-role">RPM &amp; DNF</span>
               </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
+              <p class="distro-desc">
+                Current upstream GCC toolchains, libraries, and RPM packaging managed through DNF.
+              </p>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">code-server --bind-addr 0.0.0.0:8443 --auth none</span></p>
-              <p class="output">[INFO] HTTP server listening on http://0.0.0.0:8443</p>
-              <p class="output">[INFO] VS Code Server active</p>
-              <p><span class="prompt">browser:~$</span> <span class="cmd">open http://192.168.1.50:8443</span></p>
-              <p class="output">Connected to Remote VS Code IDE [OK]</p>
+            <div class="distro-specs">
+              <span class="mono-chip">dnf</span>
+              <span class="mono-chip">aarch64 / x86_64</span>
+              <span class="mono-chip">149 MB dl</span>
+              <span class="mono-chip">480 MB disk</span>
             </div>
           </div>
-        </div>
 
-        <!-- Browser Web Terminal Panel -->
-        <div class="stack-panel" id="stack-ttyd">
-          <div class="stack-info">
-            <h3>Browser Web Terminal (ttyd)</h3>
-            <p>Share your interactive Linux shell to any web browser on your local network with a single tap. Ideal for quick remote debugging, coding from a desktop browser, or presenting CLI demos without requiring SSH keys or clients.</p>
-            <div class="tag-list">
-              <span class="tag-item">ttyd</span>
-              <span class="tag-item">port 8080</span>
-              <span class="tag-item">websocket-pty</span>
-              <span class="tag-item">zero-config</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-ttyd">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Alpine Linux 3.24</h3>
+                <span class="distro-role">Minimalist</span>
               </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
+              <p class="distro-desc">
+                Compact musl libc and BusyBox environment that extracts quickly on storage-constrained devices.
+              </p>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">ttyd -p 8080 -W bash</span></p>
-              <p class="output">[INFO] Listening on port: 8080</p>
-              <p><span class="prompt">browser:~$</span> <span class="cmd">open http://192.168.1.50:8080</span></p>
-              <p class="output">Interactive Web Terminal Session Established [OK]</p>
+            <div class="distro-specs">
+              <span class="mono-chip">apk</span>
+              <span class="mono-chip">aarch64 / armv7 / x86_64</span>
+              <span class="mono-chip">4 MB dl</span>
+              <span class="mono-chip">32 MB disk</span>
             </div>
           </div>
-        </div>
 
-        <!-- Node.js Panel -->
-        <div class="stack-panel" id="stack-node">
-          <div class="stack-info">
-            <h3>Node.js & Web Development</h3>
-            <p>Modern JavaScript/TypeScript development runtime environment complete with Node.js LTS, npm, yarn, Git, and build essentials.</p>
-            <div class="tag-list">
-              <span class="tag-item">nodejs</span>
-              <span class="tag-item">npm</span>
-              <span class="tag-item">git</span>
-              <span class="tag-item">curl</span>
-              <span class="tag-item">build-essential</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-node">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Arch Linux ARM</h3>
+                <span class="distro-role">Rolling Release</span>
               </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
+              <p class="distro-desc">
+                Rolling-release userland with up-to-date compilers and upstream packages via pacman.
+              </p>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">node -v</span></p>
-              <p class="output">v20.18.0</p>
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">npm --version</span></p>
-              <p class="output">10.8.2</p>
+            <div class="distro-specs">
+              <span class="mono-chip">pacman</span>
+              <span class="mono-chip">aarch64</span>
+              <span class="mono-chip">790 MB dl</span>
+              <span class="mono-chip">2.1 GB disk</span>
             </div>
           </div>
-        </div>
 
-        <!-- Python Panel -->
-        <div class="stack-panel" id="stack-python">
-          <div class="stack-info">
-            <h3>Python 3 Developer Stack</h3>
-            <p>Modern Python development environment with Python 3, pip3, virtualenv, GCC C/C++ compiler tools, Git, and Neovim.</p>
-            <div class="tag-list">
-              <span class="tag-item">python3</span>
-              <span class="tag-item">python3-pip</span>
-              <span class="tag-item">python3-venv</span>
-              <span class="tag-item">build-essential</span>
-              <span class="tag-item">git</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-python">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Kali Linux</h3>
+                <span class="distro-role">Security Auditing</span>
               </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
+              <p class="distro-desc">
+                Rolling security-focused environment with direct access to network analysis and forensics packages.
+              </p>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">python3 --version</span></p>
-              <p class="output">Python 3.12.3</p>
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">pip3 list</span></p>
-              <p class="output">Package Version --- pip 24.0, setuptools 69.5.1</p>
+            <div class="distro-specs">
+              <span class="mono-chip">apt</span>
+              <span class="mono-chip">aarch64 / armv7 / x86_64</span>
+              <span class="mono-chip">rolling</span>
             </div>
           </div>
-        </div>
 
-        <!-- Android Dev Panel -->
-        <div class="stack-panel" id="stack-android">
-          <div class="stack-info">
-            <h3>Android Developer Tools</h3>
-            <p>Build and debug Android applications inside Linux on Android using OpenJDK 17, ADB, Fastboot, Gradle, and Git.</p>
-            <div class="tag-list">
-              <span class="tag-item">openjdk-17-jdk</span>
-              <span class="tag-item">android-sdk-platform-tools</span>
-              <span class="tag-item">gradle</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-android">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Void Linux</h3>
+                <span class="distro-role">Independent</span>
               </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
+              <p class="distro-desc">
+                Independent general-purpose distribution built around the XBPS package manager and runit.
+              </p>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">java -version</span></p>
-              <p class="output">openjdk version "17.0.12" 2024-07-16</p>
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">adb devices</span></p>
-              <p class="output">List of devices attached</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- NGINX Panel -->
-        <div class="stack-panel" id="stack-nginx">
-          <div class="stack-info">
-            <h3>NGINX Web Server & SQLite</h3>
-            <p>Turn your Android phone into a local HTTP web server and embedded database system powered by NGINX and SQLite3.</p>
-            <div class="tag-list">
-              <span class="tag-item">nginx</span>
-              <span class="tag-item">sqlite3</span>
-              <span class="tag-item">curl</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-nginx">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
-            </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">service nginx start</span></p>
-              <p class="output">* Starting NGINX web server nginx ... [ OK ]</p>
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">curl -I http://localhost</span></p>
-              <p class="output">HTTP/1.1 200 OK Server: nginx/1.24.0</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- OpenSSH Panel -->
-        <div class="stack-panel" id="stack-ssh">
-          <div class="stack-info">
-            <h3>OpenSSH Server Daemon</h3>
-            <p>Access your Android Linux environment remotely from your laptop or PC command line over local Wi-Fi or LAN.</p>
-            <div class="tag-list">
-              <span class="tag-item">openssh-server</span>
-              <span class="tag-item">port 2222</span>
-            </div>
-            <a href="https://github.com/devwithzachary/LinuxOnAndroid" class="btn-secondary"
-              data-umami-event="click-stack-github-ssh">View Installation Logic →</a>
-          </div>
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </div>
-              <span class="terminal-title">bash: linuxonandroid</span>
-            </div>
-            <div class="terminal-body">
-              <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">/usr/sbin/sshd -p 2222</span></p>
-              <p class="output">Server listening on port 2222.</p>
-              <p><span class="prompt">user@desktop:~$</span> <span class="cmd">ssh ubuntu@192.168.1.50 -p 2222</span></p>
-              <p class="output">Welcome to Ubuntu 24.04 LTS (GNU/Linux aarch64)</p>
+            <div class="distro-specs">
+              <span class="mono-chip">xbps</span>
+              <span class="mono-chip">aarch64 / armv7 / x86_64</span>
+              <span class="mono-chip">runit</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- History & Heritage Section -->
-  <section class="history-section" id="history">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Heritage</div>
-        <h2 class="section-title">15 Years of Innovation (2011 - Present)</h2>
-        <p class="section-subtitle">From early XDA Developers root chroot scripts to a modern 100% rootless Jetpack Compose application.</p>
-      </div>
-
-      <div class="timeline">
-        <!-- 2011 - 2012 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-date">2011 - 2012</div>
-            <h3 class="timeline-title">Project Inception on XDA</h3>
-            <p class="timeline-desc">First created on XDA Developers as the "Ubuntu Installer" and "Complete Linux Installer" project, pioneering chroot-based Linux deployments on early Android devices.</p>
-            <div class="archive-links">
-              <a href="https://xdaforums.com/t/app-1-6-ubuntu-installer-please-close-thread-moved-to-new-thread.1390351/"
-                target="_blank" rel="noopener" class="archive-link" data-umami-event="click-history-xda-2011">
-                ↗ XDA Ubuntu Installer Thread (2011)
-              </a>
-              <a href="https://xdaforums.com/t/app-linux-on-android-project-complete-linux-installer.1585009/"
-                target="_blank" rel="noopener" class="archive-link" data-umami-event="click-history-xda-main">
-                ↗ XDA Complete Linux Installer Thread
-              </a>
-            </div>
-          </div>
+    <!-- Software Catalog & Command Reference -->
+    <section class="section-block" id="stacks">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Software Hub</div>
+          <h2 class="section-title">Pre-configured desktop and developer stacks</h2>
+          <p class="section-subtitle">
+            Install, launch, and remove over 33 software packages directly from the in-app Software tab, including XFCE4,
+            code-server, udocker, Node.js, Python 3, OpenSSH, and NGINX.
+          </p>
         </div>
 
-        <!-- 2013 - 2017 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-date">2013 - 2017</div>
-            <h3 class="timeline-title">LinuxOnAndroid.com & Wide Adoption</h3>
-            <p class="timeline-desc">Expanded distribution images (Ubuntu, Debian, Fedora, Arch) and custom rootfs image mounting tools hosted on linuxonandroid.com.</p>
-            <div class="archive-links">
-              <a href="https://web.archive.org/web/20170805185342/http://linuxonandroid.com/" target="_blank"
-                rel="noopener" class="archive-link" data-umami-event="click-history-wayback-2017">
-                ↗ Historic Site Archive (Wayback Machine 2017)
-              </a>
-            </div>
-          </div>
+        <div class="tab-nav" role="tablist" aria-label="Software stacks">
+          <button class="tab-btn active" data-stack="xfce" type="button" role="tab" aria-selected="true"
+            data-umami-event="click-stack-tab-xfce">XFCE4 Desktop</button>
+          <button class="tab-btn" data-stack="docker" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-docker">Docker &amp; udocker</button>
+          <button class="tab-btn" data-stack="vscode" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-vscode">VS Code Server</button>
+          <button class="tab-btn" data-stack="ttyd" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-ttyd">Web Terminal</button>
+          <button class="tab-btn" data-stack="node" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-node">Node.js Stack</button>
+          <button class="tab-btn" data-stack="python" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-python">Python 3 Stack</button>
+          <button class="tab-btn" data-stack="android" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-android">Android Dev Tools</button>
+          <button class="tab-btn" data-stack="nginx" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-nginx">NGINX &amp; SQLite</button>
+          <button class="tab-btn" data-stack="ssh" type="button" role="tab" aria-selected="false"
+            data-umami-event="click-stack-tab-ssh">OpenSSH Server</button>
         </div>
 
-        <!-- Modern Era -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-date">2026 Modern Architecture (v1.7.1)</div>
-            <h3 class="timeline-title">100% Rootless Multi-Distro Rebirth</h3>
-            <p class="timeline-desc">Rebuilt from the ground up: complete rootless operation via PRoot ptrace, 7 official Linux distributions, concurrent multi-tab POSIX PTY terminal, Jetpack Compose Material3 UI, and arch-aware mirror automation.</p>
-            <div class="archive-links">
+        <div class="stacks-shell">
+          <!-- XFCE4 -->
+          <div class="stack-panel active" id="stack-xfce">
+            <div class="stack-info">
+              <h3>XFCE4 Graphical Desktop &amp; VNC</h3>
+              <p>
+                Lightweight graphical desktop environment with XFCE4, TigerVNC server, and browser-accessible noVNC.
+                Supports the built-in desktop viewer as well as external VNC clients on port 5901.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">xfce4</span>
+                <span class="mono-chip">xfce4-terminal</span>
+                <span class="mono-chip">tigervnc-standalone-server</span>
+                <span class="mono-chip">novnc</span>
+                <span class="mono-chip">websockify</span>
+              </div>
               <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
-                class="archive-link" data-umami-event="click-history-github-modern">
-                ↗ Modern GitHub Repository
-              </a>
+                class="btn-tonal" data-umami-event="click-stack-github-xfce">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>port 5901 / 6080</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">vncserver :1 -geometry 1280x720</span></p>
+                <p class="output">New 'android:1 (ubuntu)' desktop is android:1</p>
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">websockify --web /usr/share/novnc 6080 localhost:5901</span></p>
+                <p class="output">WebSocket server settings:</p>
+                <p class="output">  - Listen on :6080</p>
+                <p class="output">  - Web server active at /usr/share/novnc</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Docker & udocker -->
+          <div class="stack-panel" id="stack-docker">
+            <div class="stack-info">
+              <h3>Rootless Docker Tools (udocker)</h3>
+              <p>
+                Pull and execute OCI container images in user space without root privileges or kernel cgroup namespaces,
+                with CLI wrappers for common docker and docker-compose workflows.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">udocker</span>
+                <span class="mono-chip">docker-cli</span>
+                <span class="mono-chip">docker-compose</span>
+                <span class="mono-chip">user-space</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-docker">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>udocker</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">docker pull alpine:latest</span></p>
+                <p class="output">latest: Pulling from library/alpine</p>
+                <p class="output">Digest: sha256:beef... Status: Downloaded newer image</p>
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">docker run -it alpine sh</span></p>
+                <p class="output">/ # uname -m</p>
+                <p class="output">aarch64</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- VS Code Server -->
+          <div class="stack-panel" id="stack-vscode">
+            <div class="stack-info">
+              <h3>Visual Studio Code Server (code-server)</h3>
+              <p>
+                Run VS Code inside your Linux container and connect from a browser on your tablet, phone, or local
+                network with integrated terminal and extension support.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">code-server</span>
+                <span class="mono-chip">port 8443</span>
+                <span class="mono-chip">browser-ide</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-vscode">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>port 8443</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">code-server --bind-addr 0.0.0.0:8443 --auth none</span></p>
+                <p class="output">[INFO] HTTP server listening on http://0.0.0.0:8443</p>
+                <p class="output">[INFO] VS Code Server active</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Browser Web Terminal -->
+          <div class="stack-panel" id="stack-ttyd">
+            <div class="stack-info">
+              <h3>Browser Web Terminal (ttyd)</h3>
+              <p>
+                Expose an interactive shell over HTTP/WebSocket on your local network so you can type from a desktop
+                browser without configuring SSH keys.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">ttyd</span>
+                <span class="mono-chip">port 8080</span>
+                <span class="mono-chip">websocket-pty</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-ttyd">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>port 8080</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">ttyd -p 8080 -W bash</span></p>
+                <p class="output">[INFO] Listening on port: 8080</p>
+                <p class="output">[INFO] Serving interactive PTY over WebSocket</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Node.js -->
+          <div class="stack-panel" id="stack-node">
+            <div class="stack-info">
+              <h3>Node.js &amp; Web Development</h3>
+              <p>
+                JavaScript and TypeScript runtime environment with Node.js LTS, npm, Git, curl, and C/C++ build tools
+                for native addons.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">nodejs</span>
+                <span class="mono-chip">npm</span>
+                <span class="mono-chip">git</span>
+                <span class="mono-chip">curl</span>
+                <span class="mono-chip">build-essential</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-node">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>node lts</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">node -v</span></p>
+                <p class="output">v20.18.0</p>
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">npm --version</span></p>
+                <p class="output">10.8.2</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Python -->
+          <div class="stack-panel" id="stack-python">
+            <div class="stack-info">
+              <h3>Python 3 Developer Stack</h3>
+              <p>
+                Python 3 interpreter with pip, venv, GCC compiler toolchain, and Git for scripting, automation, and
+                local development.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">python3</span>
+                <span class="mono-chip">python3-pip</span>
+                <span class="mono-chip">python3-venv</span>
+                <span class="mono-chip">build-essential</span>
+                <span class="mono-chip">git</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-python">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>python3</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">python3 --version</span></p>
+                <p class="output">Python 3.12.3</p>
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">python3 -m venv .venv</span></p>
+                <p class="output">Created virtual environment in .venv</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Android Dev -->
+          <div class="stack-panel" id="stack-android">
+            <div class="stack-info">
+              <h3>Android Developer Tools</h3>
+              <p>
+                OpenJDK 17, ADB, Fastboot, and Gradle configured inside your Linux userland for compiling and
+                inspecting Android projects.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">openjdk-17-jdk</span>
+                <span class="mono-chip">android-sdk-platform-tools</span>
+                <span class="mono-chip">gradle</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-android">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>openjdk 17</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">java -version</span></p>
+                <p class="output">openjdk version "17.0.12" 2024-07-16</p>
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">adb devices</span></p>
+                <p class="output">List of devices attached</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- NGINX -->
+          <div class="stack-panel" id="stack-nginx">
+            <div class="stack-info">
+              <h3>NGINX Web Server &amp; SQLite</h3>
+              <p>
+                Serve local static sites or reverse-proxy container services over HTTP using NGINX paired with SQLite3.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">nginx</span>
+                <span class="mono-chip">sqlite3</span>
+                <span class="mono-chip">curl</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-nginx">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>port 80</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">service nginx start</span></p>
+                <p class="output">* Starting NGINX web server nginx ... [ OK ]</p>
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">curl -I http://localhost</span></p>
+                <p class="output">HTTP/1.1 200 OK Server: nginx/1.24.0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- OpenSSH -->
+          <div class="stack-panel" id="stack-ssh">
+            <div class="stack-info">
+              <h3>OpenSSH Server Daemon</h3>
+              <p>
+                Connect to your container shell remotely from a laptop or workstation over local Wi-Fi on an
+                unprivileged port.
+              </p>
+              <div class="tag-list">
+                <span class="mono-chip">openssh-server</span>
+                <span class="mono-chip">port 2222</span>
+              </div>
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                class="btn-tonal" data-umami-event="click-stack-github-ssh">View Source on GitHub</a>
+            </div>
+            <div class="code-preview">
+              <div class="code-preview-header">
+                <span>ubuntu &middot; bash</span>
+                <span>port 2222</span>
+              </div>
+              <div class="code-preview-body">
+                <p><span class="prompt">ubuntu@android:~$</span> <span class="cmd">/usr/sbin/sshd -p 2222</span></p>
+                <p class="output">Server listening on port 2222.</p>
+                <p><span class="prompt">user@desktop:~$</span> <span class="cmd">ssh ubuntu@192.168.1.50 -p 2222</span></p>
+                <p class="output">Welcome to Ubuntu 26.04 LTS (GNU/Linux aarch64)</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Quick Setup Section -->
-  <section class="setup-section" id="setup">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Quick Walkthrough</div>
-        <h2 class="section-title">Get Started in 3 Simple Steps</h2>
-        <p class="section-subtitle">Setting up Linux on your Android phone takes less than 2 minutes.</p>
-      </div>
+    <!-- Download & Open Source Section -->
+    <section class="section-block-alt" id="setup">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Download &amp; Open Source</div>
+          <h2 class="section-title">Get Complete Linux Installer</h2>
+          <p class="section-subtitle">
+            Install v1.9.0 from Google Play, F-Droid, or GitHub Releases, and inspect the GPL-2.0 source code.
+          </p>
+        </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-num">01</span>
-          <h3 class="step-title">Download from F-Droid or Google Play</h3>
-          <p class="step-text">Install Complete Linux Installer directly from F-Droid or the Google Play Store, or join open beta testing for pre-release builds.</p>
-          <div class="archive-links" style="margin-top: 10px;">
-            <a href="https://f-droid.org/packages/com.devwithzachary.completelinuxinstaller/"
-              target="_blank" rel="noopener" class="archive-link" style="font-weight: 700; color: #38bdf8;"
-              data-umami-event="click-fdroid-setup">Get on F-Droid →</a>
-            <a href="https://play.google.com/store/apps/details?id=com.devwithzachary.completelinuxinstaller"
-              target="_blank" rel="noopener" class="archive-link" style="font-weight: 700; color: #10b981;"
-              data-umami-event="click-playstore-setup">Get on Google Play Store →</a>
-            <a href="https://play.google.com/apps/testing/com.devwithzachary.completelinuxinstaller" target="_blank"
-              rel="noopener" class="archive-link" style="font-size: 0.82rem; color: #71717a;"
-              data-umami-event="click-openbeta-setup">Join Open Beta Track →</a>
+        <div class="setup-grid">
+          <div>
+            <h3 class="setup-col-title">Distribution Channels</h3>
+            <div class="segmented-group">
+              <a href="https://play.google.com/store/apps/details?id=com.devwithzachary.completelinuxinstaller"
+                target="_blank" rel="noopener" class="segmented-row channel-row"
+                data-umami-event="click-playstore-setup">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="channel-title">Google Play Store</div>
+                    <div class="channel-meta">Stable release channel &middot; v1.9.0</div>
+                  </div>
+                </div>
+                <svg class="channel-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+
+              <a href="https://f-droid.org/packages/com.devwithzachary.completelinuxinstaller/" target="_blank"
+                rel="noopener" class="segmented-row channel-row" data-umami-event="click-fdroid-setup">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="channel-title">F-Droid Repository</div>
+                    <div class="channel-meta">Reproducible FOSS build &middot; Live</div>
+                  </div>
+                </div>
+                <svg class="channel-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+
+              <a href="https://github.com/devwithzachary/LinuxOnAndroid/releases" target="_blank" rel="noopener"
+                class="segmented-row channel-row" data-umami-event="click-github-releases-setup">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="channel-title">GitHub Releases / APK &amp; Source</div>
+                    <div class="channel-meta">Signed APKs &amp; GPL-2.0 source code</div>
+                  </div>
+                </div>
+                <svg class="channel-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+
+              <a href="https://play.google.com/apps/testing/com.devwithzachary.completelinuxinstaller" target="_blank"
+                rel="noopener" class="segmented-row channel-row" data-umami-event="click-openbeta-setup">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 3h6"></path>
+                      <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="channel-title">Google Play Open Beta</div>
+                    <div class="channel-meta">Pre-release testing track</div>
+                  </div>
+                </div>
+                <svg class="channel-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="setup-col-title">First Container Setup</h3>
+            <div class="segmented-group">
+              <div class="segmented-row step-row">
+                <span class="step-num">01</span>
+                <div>
+                  <h4 class="step-title">Install the Android app</h4>
+                  <p class="step-text">
+                    Download v1.9.0 from Google Play, F-Droid, or GitHub Releases. No root access or unlocked
+                    bootloader is required.
+                  </p>
+                </div>
+              </div>
+
+              <div class="segmented-row step-row">
+                <span class="step-num">02</span>
+                <div>
+                  <h4 class="step-title">Choose distribution &amp; architecture</h4>
+                  <p class="step-text">
+                    Select Ubuntu, Debian, Fedora, Alpine, Arch, Kali, or Void in the setup wizard. Architecture
+                    (<span class="mono-chip mono-chip-inline">aarch64</span>, <span class="mono-chip mono-chip-inline">armv7</span>,
+                    <span class="mono-chip mono-chip-inline">x86_64</span>) is detected automatically and tarballs are SHA256-verified.
+                  </p>
+                </div>
+              </div>
+
+              <div class="segmented-row step-row">
+                <span class="step-num">03</span>
+                <div>
+                  <h4 class="step-title">Open terminal or desktop session</h4>
+                  <p class="step-text">
+                    Launch a POSIX PTY shell tab, monitor local RAM and disk usage, or install XFCE4 and developer
+                    packages from the Software tab.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="step-card">
-          <span class="step-num">02</span>
-          <h3 class="step-title">Choose Distro & Architecture</h3>
-          <p class="step-text">Select from Ubuntu, Debian, Fedora, Alpine, Arch, Kali, or Void. The wizard automatically detects your architecture (ARM64, x86_64, ARMv7) and downloads verified rootfs tarballs.</p>
+        <aside class="support-callout" aria-label="Community and project support">
+          <div class="support-callout-copy">
+            <h3 class="support-callout-title">Support independent open-source maintenance</h3>
+            <p class="support-callout-text">
+              Complete Linux Installer is free, ad-free, and GPL-2.0 licensed. Join the community or help fund ongoing
+              device testing and rootfs mirror maintenance.
+            </p>
+          </div>
+          <div class="support-callout-links">
+            <a href="https://www.patreon.com/DevWithZachary" target="_blank" rel="noopener" class="support-link"
+              data-umami-event="click-patreon-support">Patreon</a>
+            <a href="https://www.buymeacoffee.com/devwithzachary" target="_blank" rel="noopener" class="support-link"
+              data-umami-event="click-bmac-support">Buy Me a Coffee</a>
+            <a href="https://discord.gg/QdT9yCrKmV" target="_blank" rel="noopener" class="support-link"
+              data-umami-event="click-discord-support">Discord Community</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 10+ Years of LinuxOnAndroid Heritage Section -->
+    <section class="section-block" id="history">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Heritage</div>
+          <h2 class="section-title">10+ years of LinuxOnAndroid</h2>
+          <p class="section-subtitle">
+            From 2011 XDA Developers chroot boot scripts to a rootless Jetpack Compose PRoot architecture.
+          </p>
         </div>
 
-        <div class="step-card">
-          <span class="step-num">03</span>
-          <h3 class="step-title">Open Terminal & Tools</h3>
-          <p class="step-text">Launch concurrent terminal sessions, monitor hardware dials in real-time, or install the XFCE desktop GUI and developer stacks in one click.</p>
+        <div class="segmented-group">
+          <article class="segmented-row history-row">
+            <div class="history-date">2011 - 2012</div>
+            <div>
+              <h3 class="history-title">Project Inception on XDA Developers</h3>
+              <p class="history-desc">
+                Launched on XDA Developers as "Ubuntu Installer" and "Complete Linux Installer", providing chroot-based
+                Linux boot scripts and loop images for rooted Android devices.
+              </p>
+              <div class="archive-links">
+                <a href="https://xdaforums.com/t/app-1-6-ubuntu-installer-please-close-thread-moved-to-new-thread.1390351/"
+                  target="_blank" rel="noopener" class="archive-link" data-umami-event="click-history-xda-2011">
+                  XDA Ubuntu Installer Thread (2011)
+                </a>
+                <a href="https://xdaforums.com/t/app-linux-on-android-project-complete-linux-installer.1585009/"
+                  target="_blank" rel="noopener" class="archive-link" data-umami-event="click-history-xda-main">
+                  XDA Complete Linux Installer Thread
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="segmented-row history-row">
+            <div class="history-date">2013 - 2017</div>
+            <div>
+              <h3 class="history-title">LinuxOnAndroid.com &amp; Multi-Image Hosting</h3>
+              <p class="history-desc">
+                Expanded hosted rootfs images for Ubuntu, Debian, Fedora, and Arch along with boot-script utilities on
+                linuxonandroid.com.
+              </p>
+              <div class="archive-links">
+                <a href="https://web.archive.org/web/20170805185342/http://linuxonandroid.com/" target="_blank"
+                  rel="noopener" class="archive-link" data-umami-event="click-history-wayback-2017">
+                  Historic Site Archive (Wayback Machine 2017)
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="segmented-row history-row">
+            <div class="history-date">2026 &middot; v1.9.0</div>
+            <div>
+              <h3 class="history-title">Rootless Multi-Distro Architecture</h3>
+              <p class="history-desc">
+                Rebuilt from the ground up with user-space PRoot ptrace execution, seven supported distributions,
+                concurrent multi-tab POSIX PTY terminals, XFCE4 desktop support, and Material 3 Jetpack Compose UI.
+              </p>
+              <div class="archive-links">
+                <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                  class="archive-link" data-umami-event="click-history-github-modern">
+                  Modern GitHub Repository
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer>
@@ -922,11 +1197,13 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="assets/logo.png" alt="Linux on Android Logo"
-              style="width: 32px; height: 32px; border-radius: 8px;">
+            <img src="assets/logo.png" alt="Linux on Android Logo" width="30" height="30">
             <span>Linux on Android</span>
           </div>
-          <p class="footer-desc">Open-source rootless Linux environment & installer for Android devices powered by PRoot, Jetpack Compose, and native PTY bridges.</p>
+          <p class="footer-desc">
+            Open-source rootless Linux container manager and terminal environment for Android powered by PRoot, Jetpack
+            Compose, and native PTY bridges.
+          </p>
         </div>
 
         <div>
@@ -948,7 +1225,7 @@
                 data-umami-event="click-github-footer">GitHub Repository</a></li>
             <li><a href="https://github.com/devwithzachary/LinuxOnAndroid/blob/main/LICENSE" target="_blank"
                 rel="noopener" data-umami-event="click-license-footer">GPL-2.0 License</a></li>
-            <li><a href="#features" data-umami-event="click-features-footer">Features</a></li>
+            <li><a href="#features" data-umami-event="click-features-footer">Architecture</a></li>
             <li><a href="#showcase" data-umami-event="click-showcase-footer">Screenshots</a></li>
             <li><a href="#distros" data-umami-event="click-distros-footer">Distributions</a></li>
             <li><a href="#stacks" data-umami-event="click-stacks-footer">Software Stacks</a></li>
@@ -971,10 +1248,9 @@
       </div>
 
       <div class="footer-bottom">
-        <div>© 2011 - 2026 Linux on Android Project. Released under GPL-2.0.</div>
-        <div>Hosted on GitHub Pages • linuxonandroid.com • <a href="privacy.html"
-            style="color: #a1a1aa; text-decoration: underline;" data-umami-event="click-privacy-footer">Privacy
-            Policy</a></div>
+        <div>&copy; 2011 - 2026 Linux on Android Project. Released under GPL-2.0.</div>
+        <div>Hosted on GitHub Pages &middot; linuxonandroid.com &middot; <a href="privacy.html"
+            data-umami-event="click-privacy-footer">Privacy Policy</a></div>
       </div>
     </div>
   </footer>

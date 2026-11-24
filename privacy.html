@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,90 +8,239 @@
   <meta name="description" content="Privacy Policy for Complete Linux Installer (Linux on Android).">
   <link rel="canonical" href="https://linuxonandroid.com/privacy.html">
 
+  <!-- OpenGraph & Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy | Linux on Android">
+  <meta property="og:description" content="Privacy Policy for Complete Linux Installer (Linux on Android).">
+  <meta property="og:url" content="https://linuxonandroid.com/privacy.html">
+  <meta property="og:image" content="https://linuxonandroid.com/assets/phoneScreenshots/1_dashboard.png">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Early Theme Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('loa-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
 
   <!-- Umami Analytics -->
-  <script defer src="https://stats.devwithzachary.com/stats" data-website-id="44465c58-4411-49d9-8eae-c585fdd5a2f9"></script>
-
-  <style>
-    .legal-content {
-      padding: 140px 0 80px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .legal-content h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      margin-bottom: 24px;
-    }
-    .legal-content h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 32px 0 16px;
-      color: var(--accent-primary);
-    }
-    .legal-content p, .legal-content ul {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 16px;
-    }
-    .legal-content ul {
-      padding-left: 24px;
-      list-style-type: disc;
-    }
-  </style>
+  <script defer src="https://stats.devwithzachary.com/stats"
+    data-website-id="44465c58-4411-49d9-8eae-c585fdd5a2f9"></script>
 </head>
+
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- Global Header -->
   <header class="navbar">
     <div class="container">
       <a href="index.html" class="brand" data-umami-event="click-privacy-brand">
-        <img src="assets/logo.png" alt="Linux on Android Logo" class="brand-logo">
+        <img src="assets/logo.png" alt="Linux on Android Logo" class="brand-logo" width="36" height="36">
         <span>Linux on Android</span>
       </a>
-      <a href="index.html" class="nav-btn" data-umami-event="click-privacy-back-home">← Back to Home</a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="index.html#features">Architecture</a>
+        <a href="index.html#showcase">Screenshots</a>
+        <a href="index.html#distros">Distributions</a>
+        <a href="index.html#stacks">Software</a>
+        <a href="index.html#history">History</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme"
+          aria-pressed="false">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <a href="index.html#setup" class="nav-download-btn" data-umami-event="click-nav-setup">Download</a>
+
+        <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle Navigation Menu"
+          aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="container">
-    <div class="legal-content">
-      <h1>Privacy Policy</h1>
-      <p><strong>Effective Date:</strong> August 4, 2026</p>
+  <main class="container">
+    <div class="legal-wrapper">
+      <a href="index.html" class="legal-back-link" data-umami-event="click-privacy-back-home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Back to Home
+      </a>
 
-      <p><strong>Complete Linux Installer (Linux on Android)</strong> is an open-source application dedicated to respecting user privacy. This Privacy Policy outlines our commitment to user confidentiality and data security.</p>
+      <section class="legal-header-card">
+        <span class="status-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          Zero Data Collection
+        </span>
+        <h1>Privacy Policy</h1>
+        <div class="legal-meta-chips">
+          <span class="mono-chip">Effective: August 4, 2026</span>
+          <span class="mono-chip">GPL-2.0</span>
+          <span class="mono-chip">Local Sandbox</span>
+        </div>
+        <p>
+          <strong>Complete Linux Installer (Linux on Android)</strong> is an open-source application dedicated to
+          respecting user privacy. This Privacy Policy outlines our commitment to user confidentiality and data
+          security.
+        </p>
+      </section>
 
-      <h2>1. Zero Data Collection</h2>
-      <p>Complete Linux Installer does <strong>not</strong> collect, store, track, transmit, or monetize any personal data, device identifiers, IP addresses, usage analytics, or telemetry. All operation occurs 100% locally on your device inside your app private sandbox.</p>
+      <div class="segmented-group">
+        <section class="segmented-row legal-item">
+          <h2>1. Zero Data Collection</h2>
+          <p>
+            Complete Linux Installer does <strong>not</strong> collect, store, track, transmit, or monetize any personal
+            data, device identifiers, IP addresses, usage analytics, or telemetry. All operation occurs locally on your
+            device inside your app private sandbox.
+          </p>
+        </section>
 
-      <h2>2. Network Access & Package Mirrors</h2>
-      <p>The application requests network access (<code class="prompt">android.permission.INTERNET</code>) solely for downloading official Linux rootfs tarballs and software package updates directly from official distribution mirrors (Ubuntu, Debian, Fedora, Alpine, Arch Linux, Kali, and Void Linux). No personal telemetry, device identifiers, or usage data are ever sent to developer servers.</p>
+        <section class="segmented-row legal-item">
+          <h2>2. Network Access &amp; Package Mirrors</h2>
+          <p>
+            The application requests network access (<code class="mono-chip mono-chip-inline">android.permission.INTERNET</code>) solely
+            for downloading official Linux rootfs tarballs and software package updates directly from official
+            distribution mirrors (Ubuntu, Debian, Fedora, Alpine, Arch Linux, Kali, and Void Linux). No personal
+            telemetry, device identifiers, or usage data are ever sent to developer servers.
+          </p>
+        </section>
 
-      <h2>3. Device Storage Access</h2>
-      <p>Storage permissions (<code class="prompt">READ_EXTERNAL_STORAGE</code> / <code class="prompt">WRITE_EXTERNAL_STORAGE</code>) are requested exclusively to bind your device's shared storage (<code class="prompt">/sdcard</code>) into the guest Linux filesystem when enabled by the user.</p>
+        <section class="segmented-row legal-item">
+          <h2>3. Device Storage Access</h2>
+          <p>
+            Storage permissions (<code class="mono-chip mono-chip-inline">READ_EXTERNAL_STORAGE</code> /
+            <code class="mono-chip mono-chip-inline">WRITE_EXTERNAL_STORAGE</code>) are requested exclusively to bind your device's
+            shared storage (<code class="mono-chip mono-chip-inline">/sdcard</code>) into the guest Linux filesystem when enabled by the
+            user.
+          </p>
+        </section>
 
-      <h2>4. Open Source Transparency</h2>
-      <p>Complete Linux Installer is licensed under the GNU General Public License v2.0 (GPL-2.0). The complete source code is publicly inspectable on <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener" data-umami-event="click-privacy-github">GitHub</a>.</p>
+        <section class="segmented-row legal-item">
+          <h2>4. Open Source Transparency</h2>
+          <p>
+            Complete Linux Installer is licensed under the GNU General Public License v2.0 (GPL-2.0). The complete
+            source code is publicly inspectable on
+            <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+              data-umami-event="click-privacy-github">GitHub</a>.
+          </p>
+        </section>
 
-      <h2>5. Contact & Questions</h2>
-      <p>If you have any questions regarding this Privacy Policy, please visit our <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener" data-umami-event="click-privacy-github-contact">GitHub Repository</a> to open an issue.</p>
+        <section class="segmented-row legal-item">
+          <h2>5. Contact &amp; Questions</h2>
+          <p>
+            If you have any questions regarding this Privacy Policy, please visit our
+            <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+              data-umami-event="click-privacy-github-contact">GitHub Repository</a> to open an issue.
+          </p>
+        </section>
+      </div>
     </div>
-  </div>
+  </main>
 
+  <!-- Global Footer -->
   <footer>
     <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="Linux on Android Logo" width="30" height="30">
+            <span>Linux on Android</span>
+          </div>
+          <p class="footer-desc">
+            Open-source rootless Linux container manager and terminal environment for Android powered by PRoot, Jetpack
+            Compose, and native PTY bridges.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Project Links</div>
+          <ul class="footer-links">
+            <li><a href="https://f-droid.org/packages/com.devwithzachary.completelinuxinstaller/" target="_blank"
+                rel="noopener" data-umami-event="click-fdroid-footer">F-Droid Repository</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.devwithzachary.completelinuxinstaller"
+                target="_blank" rel="noopener" data-umami-event="click-playstore-footer">Google Play Store</a></li>
+            <li><a href="https://play.google.com/apps/testing/com.devwithzachary.completelinuxinstaller" target="_blank"
+                rel="noopener" data-umami-event="click-openbeta-footer">Google Play Open Beta</a></li>
+            <li><a href="https://discord.gg/QdT9yCrKmV" target="_blank" rel="noopener"
+                data-umami-event="click-discord-footer">Discord Community</a></li>
+            <li><a href="https://www.patreon.com/DevWithZachary" target="_blank" rel="noopener"
+                data-umami-event="click-patreon-footer">Patreon</a></li>
+            <li><a href="https://www.buymeacoffee.com/devwithzachary" target="_blank" rel="noopener"
+                data-umami-event="click-bmac-footer">Buy Me a Coffee</a></li>
+            <li><a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+                data-umami-event="click-github-footer">GitHub Repository</a></li>
+            <li><a href="https://github.com/devwithzachary/LinuxOnAndroid/blob/main/LICENSE" target="_blank"
+                rel="noopener" data-umami-event="click-license-footer">GPL-2.0 License</a></li>
+            <li><a href="index.html#features" data-umami-event="click-features-footer">Architecture</a></li>
+            <li><a href="index.html#showcase" data-umami-event="click-showcase-footer">Screenshots</a></li>
+            <li><a href="index.html#distros" data-umami-event="click-distros-footer">Distributions</a></li>
+            <li><a href="index.html#stacks" data-umami-event="click-stacks-footer">Software Stacks</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Historical Archives</div>
+          <ul class="footer-links">
+            <li><a href="https://web.archive.org/web/20170805185342/http://linuxonandroid.com/" target="_blank"
+                rel="noopener" data-umami-event="click-wayback-2017-footer">Wayback Archive (2017)</a></li>
+            <li><a href="https://xdaforums.com/t/app-linux-on-android-project-complete-linux-installer.1585009/"
+                target="_blank" rel="noopener" data-umami-event="click-xda-main-footer">XDA Main Thread</a></li>
+            <li><a
+                href="https://xdaforums.com/t/app-1-6-ubuntu-installer-please-close-thread-moved-to-new-thread.1390351/"
+                target="_blank" rel="noopener" data-umami-event="click-xda-2011-footer">XDA Original Thread (2011)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <div>© 2011 - 2026 Linux on Android Project. Released under GPL-2.0.</div>
-        <div><a href="index.html" data-umami-event="click-privacy-footer-home">Home</a> • <a href="privacy.html" data-umami-event="click-privacy-footer-self">Privacy Policy</a></div>
+        <div>&copy; 2011 - 2026 Linux on Android Project. Released under GPL-2.0.</div>
+        <div>
+          <a href="index.html" data-umami-event="click-privacy-footer-home">Home</a>
+          &middot;
+          <a href="privacy.html" data-umami-event="click-privacy-footer-self">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
+
 </html>
