@@ -52,21 +52,24 @@
   <!-- Global Header -->
   <header class="navbar">
     <div class="container">
-      <a href="#" class="brand" data-umami-event="click-brand-logo">
-        <img src="assets/logo.png" alt="Linux on Android Logo" class="brand-logo" width="36" height="36">
-        <span>Linux on Android</span>
-      </a>
+      <div class="nav-left">
+        <a href="#" class="brand" data-umami-event="click-brand-logo">
+          <img src="assets/logo.png" alt="Linux on Android Logo" class="brand-logo" width="36" height="36">
+          <span>Linux on Android</span>
+        </a>
 
-      <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="#features" data-umami-event="click-nav-features">Architecture</a>
-        <a href="#showcase" data-umami-event="click-nav-showcase">Screenshots</a>
-        <a href="#distros" data-umami-event="click-nav-distros">Distributions</a>
-        <a href="#stacks" data-umami-event="click-nav-stacks">Software</a>
-        <a href="#history" data-umami-event="click-nav-history">History</a>
-      </nav>
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="#features" data-umami-event="click-nav-features">Architecture</a>
+          <a href="#distros" data-umami-event="click-nav-distros">Distributions</a>
+          <a href="#stacks" data-umami-event="click-nav-stacks">Software</a>
+          <a href="#history" data-umami-event="click-nav-history">History</a>
+        </nav>
+      </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme"
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"
           aria-pressed="false">
           <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,6 +81,14 @@
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
         </button>
+
+        <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener" class="nav-icon-btn"
+          aria-label="GitHub Repository" data-umami-event="click-nav-github">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
 
         <a href="#setup" class="nav-download-btn" data-umami-event="click-nav-setup">Download</a>
 
@@ -95,85 +106,134 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Centered Editorial Hero + Wide Showcase Stage -->
     <section class="hero">
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-meta-row">
-              <span class="status-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <polyline points="9 12 11 14 15 10"></polyline>
-                </svg>
-                Open Source &middot; No Root Required
-              </span>
-              <span class="mono-chip">v1.9.0</span>
-            </div>
+        <div class="hero-editorial">
+          <p class="hero-heritage">
+            GPL-2.0 OPEN SOURCE <span class="hero-heritage-sep" aria-hidden="true">/</span> F-DROID
+            <span class="hero-heritage-sep" aria-hidden="true">/</span> EST. 2011
+          </p>
 
-            <h1 class="hero-title">
-              Run real Linux containers on Android without root.
-            </h1>
+          <h1 class="hero-title">
+            Multi-container Linux workbench for Android.
+          </h1>
 
-            <p class="hero-description">
-              Complete Linux Installer runs isolated user-space Linux environments on stock Android via PRoot. Launch
-              concurrent PTY terminals, XFCE4 desktops, and native packages with zero system modifications.
-            </p>
+          <p class="hero-description">
+            Run isolated PRoot user-space containers, concurrent POSIX PTY terminal tabs, and XFCE4 graphical desktop
+            sessions natively on stock Android without root.
+          </p>
 
-            <div class="hero-chips">
-              <span class="mono-chip">Ubuntu</span>
-              <span class="mono-chip">Debian</span>
-              <span class="mono-chip">Fedora</span>
-              <span class="mono-chip">Alpine</span>
-              <span class="mono-chip">PRoot</span>
-            </div>
-
-            <div class="hero-ctas">
-              <a href="#setup" class="btn-primary" data-umami-event="click-badge-version">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Download Complete Linux Installer
-              </a>
-              <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
-                class="btn-tonal" data-umami-event="click-github-hero">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                View on GitHub
-              </a>
-            </div>
-
-            <div class="hero-stores">
-              <span>Install via:</span>
-              <a href="https://f-droid.org/packages/com.devwithzachary.completelinuxinstaller/" target="_blank"
-                rel="noopener" data-umami-event="click-fdroid-hero">F-Droid</a>
-              <span class="hero-stores-sep" aria-hidden="true">&middot;</span>
-              <a href="https://play.google.com/store/apps/details?id=com.devwithzachary.completelinuxinstaller"
-                target="_blank" rel="noopener" data-umami-event="click-playstore-hero">Google Play</a>
-              <span class="hero-stores-sep" aria-hidden="true">&middot;</span>
-              <a href="https://play.google.com/apps/testing/com.devwithzachary.completelinuxinstaller" target="_blank"
-                rel="noopener" data-umami-event="click-openbeta-hero">Open Beta</a>
-            </div>
+          <div class="hero-ctas">
+            <a href="#setup" class="btn-primary" data-umami-event="click-badge-version">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download v1.9.0
+            </a>
+            <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
+              class="btn-secondary-surface" data-umami-event="click-github-hero">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              Source on GitHub
+            </a>
           </div>
 
-          <div class="hero-phone-col">
-            <div class="hero-phone-stack">
+          <div class="hero-channel-strip" aria-label="Distribution channels">
+            <a href="https://f-droid.org/packages/com.devwithzachary.completelinuxinstaller/" target="_blank"
+              rel="noopener" class="hero-channel-item" data-umami-event="click-fdroid-hero">
+              <span>F-Droid</span>
+              <span class="hero-channel-tag">FOSS</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.devwithzachary.completelinuxinstaller"
+              target="_blank" rel="noopener" class="hero-channel-item" data-umami-event="click-playstore-hero">
+              <span>Google Play</span>
+              <span class="hero-channel-tag">Stable</span>
+            </a>
+            <a href="https://github.com/devwithzachary/LinuxOnAndroid/releases" target="_blank" rel="noopener"
+              class="hero-channel-item" data-umami-event="click-github-apk-hero">
+              <span>GitHub APK</span>
+              <span class="hero-channel-tag">Signed</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-stage-bar">
+            <span class="hero-stage-title">
+              <span class="hero-stage-dot" aria-hidden="true"></span>
+              Complete Linux Installer v1.9.0 &bull; PRoot &bull; aarch64
+            </span>
+            <span>User-Space Execution &bull; No Root Required</span>
+          </div>
+
+          <div class="hero-stage-body">
+            <div class="hero-stage-shot">
               <div class="phone-frame">
                 <img src="assets/phoneScreenshots/1_dashboard.png"
                   alt="Complete Linux Installer dashboard showing active containers and RAM gauges" width="300"
                   height="667" fetchpriority="high">
               </div>
-              <div class="phone-frame hero-phone-offset">
+              <span class="hero-stage-caption">01 / Multi-Container Dashboard</span>
+            </div>
+
+            <div class="hero-stage-shot">
+              <div class="phone-frame">
                 <img src="assets/phoneScreenshots/2_terminal.png"
                   alt="Complete Linux Installer multi-tab terminal running Fedora 45 on aarch64" width="300"
                   height="667">
               </div>
+              <span class="hero-stage-caption">02 / Concurrent PTY Terminal</span>
+            </div>
+
+            <div class="hero-stage-specs">
+              <div class="segmented-group">
+                <div class="segmented-row hero-spec-row">
+                  <div class="hero-spec-head">
+                    <span class="hero-spec-label">Supported Distros</span>
+                    <span class="hero-spec-val">7 Official</span>
+                  </div>
+                  <p class="hero-spec-desc">Ubuntu, Debian, Fedora, Alpine, Arch ARM, Kali, Void with SHA256 checks.</p>
+                </div>
+
+                <div class="segmented-row hero-spec-row">
+                  <div class="hero-spec-head">
+                    <span class="hero-spec-label">Live Telemetry</span>
+                    <span class="hero-spec-val">RAM &amp; Disk</span>
+                  </div>
+                  <p class="hero-spec-desc">On-device container memory, rootfs footprint, and active port monitoring.</p>
+                </div>
+
+                <div class="segmented-row hero-spec-row">
+                  <div class="hero-spec-head">
+                    <span class="hero-spec-label">Execution Engine</span>
+                    <span class="hero-spec-val">Zero Root</span>
+                  </div>
+                  <p class="hero-spec-desc">PRoot ptrace syscall translation inside your app private sandbox.</p>
+                </div>
+
+                <div class="segmented-row hero-spec-row">
+                  <div class="hero-spec-head">
+                    <span class="hero-spec-label">Desktop &amp; Shell</span>
+                    <span class="hero-spec-val">PTY + XFCE4</span>
+                  </div>
+                  <p class="hero-spec-desc">Multi-tab VT100/XTerm shells plus built-in VNC and noVNC desktop.</p>
+                </div>
+              </div>
+
+              <a href="#showcase" class="hero-stage-link" data-umami-event="click-stage-all-screens">
+                <span>Browse all 8 app screens</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
             </div>
           </div>
         </div>
@@ -1120,12 +1180,12 @@
       </div>
     </section>
 
-    <!-- 10+ Years of LinuxOnAndroid Heritage Section -->
+    <!-- 15 Years of LinuxOnAndroid Heritage Section -->
     <section class="section-block" id="history">
       <div class="container">
         <div class="section-header">
           <div class="section-eyebrow">Heritage</div>
-          <h2 class="section-title">10+ years of LinuxOnAndroid</h2>
+          <h2 class="section-title">15 years of LinuxOnAndroid</h2>
           <p class="section-subtitle">
             From 2011 XDA Developers chroot boot scripts to a rootless Jetpack Compose PRoot architecture.
           </p>

@@ -9,20 +9,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getResolvedTheme() {
     const explicit = document.documentElement.getAttribute('data-theme');
-    if (explicit === 'light' || explicit === 'dark') {
-      return explicit;
+    if (explicit === 'dark') {
+      return 'dark';
     }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      return 'light';
-    }
-    return 'dark';
+    return 'light';
   }
 
   function syncThemeButton() {
     if (!themeToggle) return;
-    const isLight = getResolvedTheme() === 'light';
-    themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
-    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    const isDark = getResolvedTheme() === 'dark';
+    themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
   }
 
   syncThemeButton();
