@@ -140,15 +140,15 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: 'desktop',
       badge: 'GRAPHICAL DESKTOP',
-      title: 'Integrated XFCE4 Desktop Viewer',
+      title: 'Integrated Native X11 Desktop',
       image: 'assets/phoneScreenshots/3_desktop.png',
-      alt: 'Linux on Android Integrated XFCE4 Desktop Session',
-      desc: 'Run a full XFCE4 graphical desktop inside the app with touch trackpad navigation, keyboard toggle, and quick modifier keys, or connect over TigerVNC and noVNC.',
+      alt: 'Linux on Android Integrated Native X11 Desktop Session',
+      desc: 'Run XFCE4, LXQt, Openbox, or i3 on the embedded Native X11 display (:0) with audio forwarding, two-way clipboard sync, customizable toolbar shortcuts, and legacy TigerVNC fallback.',
       highlights: [
-        'Windowed XFCE4 desktop with Thunar file manager and settings',
-        'Built-in trackpad pointer mode and modifier bar (ESC, CTRL, ALT, SUPER)',
-        'Supports TigerVNC (:5901) and browser-based noVNC (:6080)',
-        'Clipboard integration and resolution scaling for phones and tablets'
+        'Embedded Native X11 (:0) with live resizing and trackpad/mouse support',
+        'Audio forwarding to Android with a quick mute toggle in the top bar',
+        'Phone, Tablet, Desktop, and Monitor HiDPI layout and DPI presets',
+        'Customizable quick-key toolbar shortcuts and legacy TigerVNC (:5901) fallback'
       ]
     },
     {
@@ -157,11 +157,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'One-Tap Software Catalog',
       image: 'assets/phoneScreenshots/4_software_hub.png',
       alt: 'Linux on Android Software Hub Package Catalog',
-      desc: 'Search, filter, install, launch, and remove over 33 pre-configured desktop environments, developer runtimes, and server daemons per container.',
+      desc: 'Search, filter, install, launch, and remove 36 pre-configured desktop environments, developer runtimes, and server daemons per container.',
       highlights: [
         'Filter across All, Installed, Available, and category tabs',
         'One-tap start/stop controls and live installation logs',
-        'Includes XFCE4, VS Code Server, udocker, Python, Node.js, and NGINX',
+        'Includes XFCE4, LXQt, Openbox, i3, VS Code Server, udocker, and NGINX',
         'Add custom distribution packages directly from the catalog header'
       ]
     },
@@ -182,10 +182,10 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: 'distros',
       badge: 'DISTRO WIZARD',
-      title: '7 Official Linux Distributions',
+      title: '8 Official Linux Distributions',
       image: 'assets/phoneScreenshots/6_distro_wizard.png',
       alt: 'Linux on Android Distro Setup Wizard',
-      desc: 'Four-step container wizard displaying download size and disk footprint upfront for Ubuntu, Debian, Fedora, Alpine, Arch Linux ARM, Kali, and Void.',
+      desc: 'Four-step container wizard displaying download size and disk footprint upfront for Ubuntu, Debian, Fedora, Alpine, Arch Linux ARM, Kali, Void, and Trisquel.',
       highlights: [
         'Transparent download size and disk usage chips before downloading',
         'Automatic CPU architecture detection (aarch64, armv7, x86_64)',

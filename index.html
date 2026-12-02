@@ -6,16 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Linux on Android | Complete Linux Installer &amp; PRoot Engine</title>
   <meta name="description"
-    content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 7 official Linux distributions (Ubuntu, Debian, Fedora, Alpine, Arch, Kali, Void), concurrent multi-tab terminal emulation, XFCE desktop GUI, and one-click developer stacks directly to your phone or tablet.">
+    content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 8 official Linux distributions (Ubuntu, Debian, Fedora, Alpine, Arch, Kali, Void, Trisquel), concurrent multi-tab terminal emulation, Native X11 desktop GUI (XFCE4, LXQt, Openbox, i3), audio forwarding, and one-click developer stacks directly to your phone or tablet.">
   <meta name="keywords"
-    content="Linux on Android, Complete Linux Installer, PRoot Android, Ubuntu on Android, Debian Android, Alpine Linux, Arch Linux, Kali Linux, Void Linux, Rootless Linux, Android Linux terminal, XFCE Android, CLI developer tools">
+    content="Linux on Android, Complete Linux Installer, PRoot Android, Ubuntu on Android, Debian Android, Alpine Linux, Arch Linux, Kali Linux, Void Linux, Trisquel Linux, Rootless Linux, Android Linux terminal, Native X11 Android, XFCE Android, CLI developer tools">
   <link rel="canonical" href="https://linuxonandroid.com/">
 
   <!-- OpenGraph & Social Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Linux on Android | Complete Linux Installer &amp; PRoot Engine">
   <meta property="og:description"
-    content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 7 official Linux distributions, concurrent multi-tab terminal, and 1-click desktop stacks.">
+    content="Run full Linux desktop and CLI environments natively on Android without root. Complete Linux Installer brings 8 official Linux distributions, concurrent multi-tab terminal, Native X11 desktop, audio forwarding, and 1-click developer stacks.">
   <meta property="og:url" content="https://linuxonandroid.com/">
   <meta property="og:image" content="https://linuxonandroid.com/assets/phoneScreenshots/1_dashboard.png">
 
@@ -120,8 +120,8 @@
           </h1>
 
           <p class="hero-description">
-            Run isolated PRoot user-space containers, concurrent POSIX PTY terminal tabs, and XFCE4 graphical desktop
-            sessions natively on stock Android without root.
+            Run isolated PRoot user-space containers, concurrent POSIX PTY terminal tabs, and embedded Native X11
+            graphical desktop sessions with audio forwarding natively on stock Android without root.
           </p>
 
           <div class="hero-ctas">
@@ -132,7 +132,7 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              Download v1.9.1
+              Download v1.10.0
             </a>
             <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
               class="btn-secondary-surface" data-umami-event="click-github-hero">
@@ -167,7 +167,7 @@
           <div class="hero-stage-bar">
             <span class="hero-stage-title">
               <span class="hero-stage-dot" aria-hidden="true"></span>
-              Complete Linux Installer v1.9.1 &bull; PRoot &bull; aarch64
+              Complete Linux Installer v1.10.0 &bull; PRoot &bull; aarch64
             </span>
             <span>User-Space Execution &bull; No Root Required</span>
           </div>
@@ -196,9 +196,9 @@
                 <div class="segmented-row hero-spec-row">
                   <div class="hero-spec-head">
                     <span class="hero-spec-label">Supported Distros</span>
-                    <span class="hero-spec-val">7 Official</span>
+                    <span class="hero-spec-val">8 Official</span>
                   </div>
-                  <p class="hero-spec-desc">Ubuntu, Debian, Fedora, Alpine, Arch ARM, Kali, Void with SHA256 checks.</p>
+                  <p class="hero-spec-desc">Ubuntu, Debian, Fedora, Alpine, Arch ARM, Kali, Void, Trisquel with SHA256 checks.</p>
                 </div>
 
                 <div class="segmented-row hero-spec-row">
@@ -220,9 +220,9 @@
                 <div class="segmented-row hero-spec-row">
                   <div class="hero-spec-head">
                     <span class="hero-spec-label">Desktop &amp; Shell</span>
-                    <span class="hero-spec-val">PTY + XFCE4</span>
+                    <span class="hero-spec-val">PTY + X11</span>
                   </div>
-                  <p class="hero-spec-desc">Multi-tab VT100/XTerm shells plus built-in VNC and noVNC desktop.</p>
+                  <p class="hero-spec-desc">Multi-tab VT100/XTerm shells plus embedded Native X11 desktop and audio forwarding.</p>
                 </div>
               </div>
 
@@ -263,14 +263,15 @@
             </div>
             <h3 class="bento-title">Full Terminal &amp; Desktop Sessions</h3>
             <p class="bento-text">
-              Run concurrent VT100/XTerm POSIX PTY tabs with a configurable 7-column hotkey bar, or launch an XFCE4
-              graphical desktop inside the built-in viewer, TigerVNC (<span class="mono-chip mono-chip-inline">:5901</span>),
-              or browser-based noVNC (<span class="mono-chip mono-chip-inline">:6080</span>).
+              Run concurrent VT100/XTerm POSIX PTY tabs with a configurable 7-column hotkey bar, or launch XFCE4, LXQt,
+              Openbox, or i3 on the embedded Native X11 display (<span class="mono-chip mono-chip-inline">:0</span>) with
+              live resizing, clipboard sync, audio forwarding, and legacy TigerVNC
+              (<span class="mono-chip mono-chip-inline">:5901</span>) fallback.
             </p>
             <div class="bento-chips">
               <span class="mono-chip">POSIX PTY</span>
-              <span class="mono-chip">XFCE4</span>
-              <span class="mono-chip">TigerVNC :5901</span>
+              <span class="mono-chip">Native X11 :0</span>
+              <span class="mono-chip">PulseAudio</span>
             </div>
           </article>
 
@@ -696,6 +697,24 @@
               <span class="mono-chip">runit</span>
             </div>
           </div>
+
+          <div class="segmented-row distro-row">
+            <div class="distro-main">
+              <div class="distro-name-line">
+                <h3 class="distro-name">Trisquel 11 LTS</h3>
+                <span class="distro-role">GNU FSDG Free</span>
+              </div>
+              <p class="distro-desc">
+                100% free GNU/Linux distribution endorsed by the Free Software Foundation, based on Ubuntu LTS with APT.
+              </p>
+            </div>
+            <div class="distro-specs">
+              <span class="mono-chip">apt</span>
+              <span class="mono-chip">aarch64 / armv7 / x86_64</span>
+              <span class="mono-chip">59 MB dl</span>
+              <span class="mono-chip">420 MB disk</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -707,8 +726,8 @@
           <div class="section-eyebrow">Software Hub</div>
           <h2 class="section-title">Pre-configured desktop and developer stacks</h2>
           <p class="section-subtitle">
-            Install, launch, and remove over 33 software packages directly from the in-app Software tab, including XFCE4,
-            code-server, udocker, Node.js, Python 3, OpenSSH, and NGINX.
+            Install, launch, and remove 36 software packages directly from the in-app Software tab, including XFCE4,
+            LXQt, Openbox, i3, code-server, udocker, Node.js, Python 3, OpenSSH, and NGINX.
           </p>
         </div>
 
@@ -737,10 +756,10 @@
           <!-- XFCE4 -->
           <div class="stack-panel active" id="stack-xfce">
             <div class="stack-info">
-              <h3>XFCE4 Graphical Desktop &amp; VNC</h3>
+              <h3>Native X11 &amp; XFCE4 Graphical Desktop</h3>
               <p>
-                Lightweight graphical desktop environment with XFCE4, TigerVNC server, and browser-accessible noVNC.
-                Supports the built-in desktop viewer as well as external VNC clients on port 5901.
+                Lightweight graphical desktop environments (XFCE4, LXQt, Openbox, and i3) running on the embedded Native
+                X11 display (:0) with audio forwarding, two-way clipboard sync, and legacy TigerVNC (:5901) fallback.
               </p>
               <div class="tag-list">
                 <span class="mono-chip">xfce4</span>
@@ -1021,7 +1040,7 @@
           <div class="section-eyebrow">Download &amp; Open Source</div>
           <h2 class="section-title">Get Complete Linux Installer</h2>
           <p class="section-subtitle">
-            Install v1.9.1 from Google Play, F-Droid, or GitHub Releases, and inspect the GPL-2.0 source code.
+            Install v1.10.0 from Google Play, F-Droid, or GitHub Releases, and inspect the GPL-2.0 source code.
           </p>
         </div>
 
@@ -1041,7 +1060,7 @@
                   </span>
                   <div>
                     <div class="channel-title">Google Play Store</div>
-                    <div class="channel-meta">Stable release channel &middot; v1.9.1</div>
+                    <div class="channel-meta">Stable release channel &middot; v1.10.0</div>
                   </div>
                 </div>
                 <svg class="channel-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1128,7 +1147,7 @@
                 <div>
                   <h4 class="step-title">Install the Android app</h4>
                   <p class="step-text">
-                    Download v1.9.1 from Google Play, F-Droid, or GitHub Releases. No root access or unlocked
+                    Download v1.10.0 from Google Play, F-Droid, or GitHub Releases. No root access or unlocked
                     bootloader is required.
                   </p>
                 </div>
@@ -1139,7 +1158,7 @@
                 <div>
                   <h4 class="step-title">Choose distribution &amp; architecture</h4>
                   <p class="step-text">
-                    Select Ubuntu, Debian, Fedora, Alpine, Arch, Kali, or Void in the setup wizard. Architecture
+                    Select Ubuntu, Debian, Fedora, Alpine, Arch, Kali, Void, or Trisquel in the setup wizard. Architecture
                     (<span class="mono-chip mono-chip-inline">aarch64</span>, <span class="mono-chip mono-chip-inline">armv7</span>,
                     <span class="mono-chip mono-chip-inline">x86_64</span>) is detected automatically and tarballs are SHA256-verified.
                   </p>
@@ -1151,8 +1170,8 @@
                 <div>
                   <h4 class="step-title">Open terminal or desktop session</h4>
                   <p class="step-text">
-                    Launch a POSIX PTY shell tab, monitor local RAM and disk usage, or install XFCE4 and developer
-                    packages from the Software tab.
+                    Launch a POSIX PTY shell tab, monitor local RAM and disk usage, or start a Native X11 desktop
+                    session (XFCE4, LXQt, Openbox, or i3) and developer packages from the Software tab.
                   </p>
                 </div>
               </div>
@@ -1231,12 +1250,13 @@
           </article>
 
           <article class="segmented-row history-row">
-            <div class="history-date">2026 &middot; v1.9.1</div>
+            <div class="history-date">2026 &middot; v1.10.0</div>
             <div>
               <h3 class="history-title">Rootless Multi-Distro Architecture</h3>
               <p class="history-desc">
-                Rebuilt from the ground up with user-space PRoot ptrace execution, seven supported distributions,
-                concurrent multi-tab POSIX PTY terminals, XFCE4 desktop support, and Material 3 Jetpack Compose UI.
+                Rebuilt from the ground up with user-space PRoot ptrace execution, eight supported distributions,
+                concurrent multi-tab POSIX PTY terminals, embedded Native X11 desktop sessions with audio forwarding and
+                clipboard sync, and Material 3 Jetpack Compose UI.
               </p>
               <div class="archive-links">
                 <a href="https://github.com/devwithzachary/LinuxOnAndroid" target="_blank" rel="noopener"
